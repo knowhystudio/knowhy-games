@@ -1,13 +1,30 @@
 # KNOWHY Games
 
-> KNOWHY 游戏作品目录：收录独立游戏作品与玩法介绍，点击前往 itch.io、Playgama 等平台游玩。
+> KNOWHY 轻量网页小游戏展厅（game.knowhy.net）：收录 6 款免安装浏览器独立小游戏，支持 14 种语言界面，一键直达 itch.io / Playgama 开玩。
 
-## 收录游戏
-- Classroom Snacks（课堂偷吃）：单人潜行吃零食小游戏: https://game.knowhy.net/classroom-snacks/
+## 收录游戏（6 款）
+- Classroom Snacks（课堂偷吃）— 潜行轻策略、四档难度、限时与无尽挑战: https://game.knowhy.net/classroom-snacks/
+- Hidden Object（隐藏物件）— 手绘温馨场景缩放寻物: https://game.knowhy.net/find-hidden-object/
+- Jigsaw（拼图）— 8 幅手绘画作、至多 100 片与全球每日同题拼图: https://game.knowhy.net/plant-jigsaw/
+- Plant Memory Flip（植物记忆翻牌）— 18 种办公室绿植、三档难度与每日牌局: https://game.knowhy.net/plant-memory-flip/
+- Nonogram · Plant Logic Puzzles（数织 · 植物逻辑谜题）— 300 道 5×5 至 15×15 逻辑谜题: https://game.knowhy.net/plant-nonogram/
+- Plant Coloring（植物涂色）— 24 种真实绿植数字填色与养护卡收集: https://game.knowhy.net/plant-coloring/
+
+## 站点合规与索引
+- 隐私政策: https://game.knowhy.net/privacy/
 - 网站地图: https://game.knowhy.net/sitemap.xml
 
-## KNOWHY 系列站点
-- KNOWHY 主页（个人网络空间入口）: https://knowhy.net/
-- Knowhy Lab（中文 AI 资讯）: https://lab.knowhy.net/
-- Video Insight（视频解析与文稿整理）: https://parse.knowhy.net/
-- Reset Radar（Codex 额度重置追踪）: https://reset.knowhy.net/
+## KNOWHY 13 站功能化站群
+- 精选导航主站（Curated Directory）: https://knowhy.net/
+- UI 设计技巧查询（UI Design Techniques）: https://design.knowhy.net/
+- 像素特效换色工具（Pixel VFX Recolor）: https://pixjuice.knowhy.net/
+- AI 每日快讯（AI News Flashes）: https://news.knowhy.net/
+- AI 实战教程（AI Tutorials）: https://lab.knowhy.net/
+- AI 模型比价与参数库（AI Model Specs & Pricing）: https://models.knowhy.net/
+- 全球项目与融资雷达（Startup & Funding Radar）: https://scope.knowhy.net/
+- 浏览器插件与效率工具（Extensions & Utility Apps）: https://apps.knowhy.net/
+- 视频解析与文稿提取（Video Transcript Parser）: https://parse.knowhy.net/
+- AI 额度重置监控（Quota Reset Monitor）: https://reset.knowhy.net/
+- AI 文本去痕清理（AI Text Cleaner）: https://noaitell.com/
+- 轻量网页小游戏（Mini Web Games · 本站）: https://game.knowhy.net/
+- 临时邮箱工具（Temp Mail Service）: https://mail.knowhy.net/

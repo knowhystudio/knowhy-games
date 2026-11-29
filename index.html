@@ -3,69 +3,427 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Discover indie games from KNOWHY GAMES, explore Classroom Snacks, and find where to play." />
-  <meta name="theme-color" content="#f4efe3" />
-  <title>KNOWHY GAMES · Indie games</title>
+  <meta name="description" content="Discover independent games from KNOWHY GAMES. Meet Classroom Snacks and choose where to play." />
+  <meta name="theme-color" content="#fbf9fe" />
+  <title>KNOWHY GAMES · Independent games</title>
+  <link rel="canonical" href="https://game.knowhy.net/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KNOWHY Games" />
+  <meta property="og:title" content="KNOWHY GAMES · Mini Web Games &amp; Indie Arcade Showcase" />
+  <meta property="og:description" content="Discover 6 instant-play browser games from KNOWHY GAMES — Classroom Snacks, Hidden Object, Jigsaw, Plant Memory Flip, Nonogram, and Plant Coloring." />
+  <meta property="og:url" content="https://game.knowhy.net/" />
+  <meta property="og:image" content="https://game.knowhy.net/menu-key-art-v1.png" />
+  <meta property="og:image:alt" content="KNOWHY Games playful browser arcade showcase" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KNOWHY GAMES · Mini Web Games &amp; Indie Arcade Showcase" />
+  <meta name="twitter:description" content="Discover 6 instant-play browser games from KNOWHY GAMES — no installs, playable in 14 languages." />
+  <meta name="twitter:image" content="https://game.knowhy.net/menu-key-art-v1.png" />
   <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "KNOWHY Games",
+        "alternateName": "KNOWHY GAMES",
+        "url": "https://game.knowhy.net/",
+        "description": "Playful browser mini-game showcase from KNOWHY featuring 6 instant-play indie web games across 14 languages.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "KNOWHY",
+          "url": "https://knowhy.net/"
+        }
+      },
+      {
+        "@type": "CollectionPage",
+        "name": "KNOWHY Games Collection",
+        "url": "https://game.knowhy.net/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "url": "https://game.knowhy.net/"
+        },
+        "mainEntity": {
+          "@type": "ItemList",
+          "numberOfItems": 6,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "VideoGame",
+                "name": "Classroom Snacks",
+                "url": "https://game.knowhy.net/classroom-snacks/",
+                "image": "https://game.knowhy.net/classroom.png",
+                "genre": ["Strategy", "Casual"],
+                "playMode": "SinglePlayer",
+                "gamePlatform": "Web Browser",
+                "applicationCategory": "Game",
+                "operatingSystem": "Web Browser",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "VideoGame",
+                "name": "Hidden Object",
+                "url": "https://game.knowhy.net/find-hidden-object/",
+                "image": "https://game.knowhy.net/find-hidden-object/shots/en.png",
+                "genre": ["Hidden Object", "Puzzle"],
+                "playMode": "SinglePlayer",
+                "gamePlatform": "Web Browser",
+                "applicationCategory": "Game",
+                "operatingSystem": "Web Browser",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "VideoGame",
+                "name": "Jigsaw",
+                "url": "https://game.knowhy.net/plant-jigsaw/",
+                "image": "https://game.knowhy.net/plant-jigsaw/shots/en.png",
+                "genre": ["Puzzle", "Jigsaw"],
+                "playMode": "SinglePlayer",
+                "gamePlatform": "Web Browser",
+                "applicationCategory": "Game",
+                "operatingSystem": "Web Browser",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "VideoGame",
+                "name": "Plant Memory Flip",
+                "url": "https://game.knowhy.net/plant-memory-flip/",
+                "image": "https://game.knowhy.net/plant-memory-flip/shots/en.png",
+                "genre": ["Memory", "Puzzle"],
+                "playMode": "SinglePlayer",
+                "gamePlatform": "Web Browser",
+                "applicationCategory": "Game",
+                "operatingSystem": "Web Browser",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "VideoGame",
+                "name": "Nonogram · Plant Logic Puzzles",
+                "url": "https://game.knowhy.net/plant-nonogram/",
+                "image": "https://game.knowhy.net/plant-nonogram/shots/en.png",
+                "genre": ["Logic Puzzle", "Nonogram"],
+                "playMode": "SinglePlayer",
+                "gamePlatform": "Web Browser",
+                "applicationCategory": "Game",
+                "operatingSystem": "Web Browser",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@type": "VideoGame",
+                "name": "Plant Coloring",
+                "url": "https://game.knowhy.net/plant-coloring/",
+                "image": "https://game.knowhy.net/plant-coloring/shots/en.png",
+                "genre": ["Coloring", "Casual"],
+                "playMode": "SinglePlayer",
+                "gamePlatform": "Web Browser",
+                "applicationCategory": "Game",
+                "operatingSystem": "Web Browser",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="nav">
-    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">◆</span> KNOWHY GAMES</a>
-    <nav class="nav-links" aria-label="Main navigation" data-i18n-aria="navMain">
-      <a href="#games" data-i18n="navGames">Games</a>
-      <a href="#studio" data-i18n="navAbout">About</a>
-      <a class="nav-parent" href="https://knowhy.net/">KNOWHY ↗</a>
-      <label class="language-wrap"><span class="language-label" data-i18n="navLanguage">Site language</span><select class="language-select" data-language-select aria-label="Website language" data-i18n-aria="navLanguage"><option value="zh-CN">中文</option><option value="en" selected>English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="pt-BR">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="tr">Türkçe</option><option value="pl">Polski</option></select></label>
-      <button id="daynight" class="daynight" type="button" aria-label="Switch to day appearance" data-i18n-aria="themeDay">☀</button>
-    </nav>
+    <div class="nav-inner">
+      <a class="brand" href="./" aria-label="KNOWHY Games">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-wordmark"><span class="brand-knowhy">KNOWHY</span><span class="brand-slash" aria-hidden="true">/</span><span class="brand-sub">Games</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation" data-i18n-aria="navMain">
+        <a class="nav-link" href="#games" data-i18n="navGames">Games</a>
+        <a class="nav-link" href="#studio" data-i18n="navAbout">About</a>
+        <a class="nav-parent" href="https://knowhy.net/" data-i18n="navParent">KNOWHY ↗</a>
+        <details class="net-switcher">
+          <summary class="net-trigger" aria-label="KNOWHY 13-site functional network" data-i18n-aria="netAria">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span data-i18n="netTrigger">13 Sites</span>
+            <svg class="net-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="net-panel" role="region" aria-label="KNOWHY 13-site functional network" data-i18n-aria="netAria">
+            <div class="net-panel-head">
+              <span data-i18n="footerFamily">KNOWHY family sites</span>
+              <a class="net-panel-home" href="https://knowhy.net/" data-i18n="footerBack">Back to KNOWHY</a>
+            </div>
+            <div class="net-grid">
+              <a class="net-item" href="https://knowhy.net/"><span class="net-title" data-i18n="siteNav">Curated Directory</span><span class="net-host">knowhy.net</span></a>
+              <a class="net-item" href="https://design.knowhy.net/"><span class="net-title" data-i18n="siteDesign">UI Design Techniques</span><span class="net-host">design.knowhy.net</span></a>
+              <a class="net-item" href="https://pixjuice.knowhy.net/"><span class="net-title" data-i18n="sitePixjuice">Pixel VFX Recolor</span><span class="net-host">pixjuice.knowhy.net</span></a>
+              <a class="net-item" href="https://news.knowhy.net/"><span class="net-title" data-i18n="siteNews">AI News Flashes</span><span class="net-host">news.knowhy.net</span></a>
+              <a class="net-item" href="https://lab.knowhy.net/"><span class="net-title" data-i18n="siteLab">AI Tutorials</span><span class="net-host">lab.knowhy.net</span></a>
+              <a class="net-item" href="https://models.knowhy.net/"><span class="net-title" data-i18n="siteModels">AI Model Specs &amp; Pricing</span><span class="net-host">models.knowhy.net</span></a>
+              <a class="net-item" href="https://scope.knowhy.net/"><span class="net-title" data-i18n="siteScope">Startup &amp; Funding Radar</span><span class="net-host">scope.knowhy.net</span></a>
+              <a class="net-item" href="https://apps.knowhy.net/"><span class="net-title" data-i18n="siteApps">Extensions &amp; Utility Apps</span><span class="net-host">apps.knowhy.net</span></a>
+              <a class="net-item" href="https://parse.knowhy.net/"><span class="net-title" data-i18n="siteParse">Video Transcript Parser</span><span class="net-host">parse.knowhy.net</span></a>
+              <a class="net-item" href="https://reset.knowhy.net/"><span class="net-title" data-i18n="siteReset">Quota Reset Monitor</span><span class="net-host">reset.knowhy.net</span></a>
+              <a class="net-item" href="https://noaitell.com/"><span class="net-title" data-i18n="siteNoaitell">AI Text Cleaner</span><span class="net-host">noaitell.com</span></a>
+              <a class="net-item" href="https://game.knowhy.net/" aria-current="page"><span class="net-item-top"><span class="net-title" data-i18n="siteGames">Mini Web Games</span><span class="net-badge" data-i18n="netCurrent">Current</span></span><span class="net-host">game.knowhy.net</span></a>
+              <a class="net-item" href="https://mail.knowhy.net/"><span class="net-title" data-i18n="siteMail">Temp Mail Service</span><span class="net-host">mail.knowhy.net</span></a>
+            </div>
+          </div>
+        </details>
+        <label class="language-wrap"><span class="language-label" data-i18n="navLanguage">Site language</span><select class="language-select" data-language-select aria-label="Site language" data-i18n-aria="navLanguage"><option value="zh-CN">中文</option><option value="en" selected>English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es">Español</option><option value="pt-BR">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="tr">Türkçe</option><option value="pl">Polski</option></select></label>
+        <button id="daynight" class="daynight" type="button" aria-label="☀ Day" aria-pressed="false" data-i18n-aria="themeDay">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </nav>
+    </div>
   </header>
-  <main>
+
+  <main id="main-content">
     <section class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="eyebrow" data-i18n="homeEyebrow">KNOWHY GAMES / A small game studio</p>
           <h1 class="hero-title" data-i18n="homeTitle">Small games. Big moments.</h1>
           <p class="hero-sub" data-i18n="homeLead">A growing collection of playful worlds. Find a game, learn its story, and choose where to play.</p>
-          <a class="btn" href="#games" data-i18n="homeExplore">Explore games ↓</a>
+          <div class="hero-cta-row">
+            <a class="btn" href="#games" data-i18n="homeExplore">Explore games ↓</a>
+            <ul class="hero-stats" aria-label="Catalog highlights">
+              <li data-i18n="heroStatGames">6 Browser Games</li>
+              <li data-i18n="heroStatLangs">14 Languages</li>
+              <li data-i18n="heroStatFree">Instant Play · No Install</li>
+            </ul>
+          </div>
         </div>
-        <div class="hero-playfield" aria-hidden="true"><span class="playfield-orbit orbit-one"></span><span class="playfield-orbit orbit-two"></span><span class="playfield-tile tile-one">✦</span><span class="playfield-tile tile-two">◈</span><span class="playfield-tile tile-three">●</span><span class="playfield-spark spark-one">✳</span><span class="playfield-spark spark-two">✦</span></div>
+        <div class="hero-arcade" aria-hidden="true">
+          <a class="arcade-card-mini" href="./classroom-snacks/" tabindex="-1"><img src="./classroom.png" width="390" height="844" alt="" loading="eager" /></a>
+          <a class="arcade-card-mini" href="./plant-jigsaw/" tabindex="-1"><img src="./plant-jigsaw/shots/en.png" data-loc-base="/plant-jigsaw/shots" width="390" height="844" alt="" loading="eager" /></a>
+          <a class="arcade-card-mini" href="./plant-nonogram/" tabindex="-1"><img src="./plant-nonogram/shots/en.png" data-loc-base="/plant-nonogram/shots" width="390" height="844" alt="" loading="eager" /></a>
+        </div>
       </div>
     </section>
+
     <section id="games" class="games">
-      <div class="section-head"><p class="kicker" data-i18n="gamesKicker">THE COLLECTION</p><h2 data-i18n="gamesTitle">Explore the collection</h2></div>
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="gamesKicker">THE COLLECTION</p>
+          <h2 data-i18n="gamesTitle">Explore the collection</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Game categories">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">All (6)</button>
+          <button class="filter-btn" type="button" data-filter="puzzle" aria-pressed="false" data-i18n="filterPuzzle">Puzzle (4)</button>
+          <button class="filter-btn" type="button" data-filter="casual" aria-pressed="false" data-i18n="filterCasual">Strategy &amp; Cozy (2)</button>
+        </div>
+      </div>
+
       <div class="game-grid">
-        <a class="game-card" href="./classroom-snacks/" aria-label="View Classroom Snacks" data-i18n-aria="gameMore">
-          <div class="g-tile"><img src="./classroom.png" width="390" height="844" alt="Classroom Snacks gameplay screenshot" data-i18n-alt="detailImageAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="gameTag">Solo · light strategy · playtest</span><h3 data-i18n="gameTitle">Classroom Snacks</h3><p data-i18n="gameDescription">The bell rings. The teacher patrols. Pick your snack, wait for an opening, and put it away before they turn around.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        <a class="game-card" href="./find-hidden-object/" aria-label="See the game" data-i18n-aria="gameMore">
-          <div class="g-tile"><img src="./find-hidden-object/shots/en.png" data-loc-base="/find-hidden-object/shots" width="390" height="844" alt="Hidden Object gameplay screenshot" data-i18n-alt="hoAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="hoTag">Zoom &amp; seek · 2 scenes</span><h3 data-i18n="hoTitle">Hidden Object</h3><p data-i18n="hoDesc">Zoom into cozy hand-painted scenes and cross off every item on the list before the clock runs out.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        </a>
-<a class="game-card" href="./plant-jigsaw/" aria-label="See the game" data-i18n-aria="gameMore">
-          <div class="g-tile"><img src="./plant-jigsaw/shots/en.png" data-loc-base="/plant-jigsaw/shots" width="390" height="844" alt="Jigsaw gameplay screenshot" data-i18n-alt="jgAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="jgTag">8 paintings · up to 100 pieces</span><h3 data-i18n="jgTitle">Jigsaw</h3><p data-i18n="jgDesc">Eight hand-painted pictures, up to 100 pieces, snap-tolerance dragging, and a shared daily puzzle.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        </a>
-<a class="game-card" href="./plant-memory-flip/" aria-label="See the game" data-i18n-aria="gameMore">
-          <div class="g-tile"><img class="g-shot-raw" src="./plant-memory-flip/shots/en.png" data-loc-base="/plant-memory-flip/shots" width="390" height="844" alt="Plant Memory Flip gameplay screenshot" data-i18n-alt="mmAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="mmTag">18 plants · 3 difficulties</span><h3 data-i18n="mmTitle">Plant Memory Flip</h3><p data-i18n="mmDesc">Flip two of a kind from 18 office plants. Three difficulties, picture-word mode, and a daily deck.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        </a>
-<a class="game-card" href="./plant-nonogram/" aria-label="See the game" data-i18n-aria="gameMore">
-          <div class="g-tile"><img src="./plant-nonogram/shots/en.png" data-loc-base="/plant-nonogram/shots" width="390" height="844" alt="Nonogram · Plant Logic Puzzles gameplay screenshot" data-i18n-alt="ngAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="ngTag">300 puzzles · 5×5 to 15×15</span><h3 data-i18n="ngTitle">Nonogram · Plant Logic Puzzles</h3><p data-i18n="ngDesc">300 logic-verified nonogram puzzles from 5×5 to 15×15 — reveal the pixel plant.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        </a>
-<a class="game-card" href="./plant-coloring/" aria-label="See the game" data-i18n-aria="gameMore">
-          <div class="g-tile"><img src="./plant-coloring/shots/en.png" data-loc-base="/plant-coloring/shots" width="390" height="844" alt="Plant Coloring gameplay screenshot" data-i18n-alt="cnAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="cnTag">24 paintings · 45-60 regions</span><h3 data-i18n="cnTitle">Plant Coloring</h3><p data-i18n="cnDesc">Color by number across 24 real office plants and collect their care cards.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        </a>
-      </a>
+        <article class="game-card" data-group="casual">
+          <a class="g-tile" href="./classroom-snacks/" aria-label="See the game →" data-i18n-aria="gameMore">
+            <img src="./classroom.png" width="390" height="844" alt="Gameplay screenshot of the Classroom Snacks classroom" data-i18n-alt="detailImageAlt" loading="eager" />
+          </a>
+          <div class="game-copy">
+            <div class="g-tags">
+              <span class="g-cat" data-i18n="catStrategy">Light Strategy</span>
+              <span class="g-tag" data-i18n="gameTag">Solo · light strategy · playtest</span>
+            </div>
+            <h3><a href="./classroom-snacks/" data-i18n="gameTitle">Classroom Snacks</a></h3>
+            <p data-i18n="gameDescription">The bell rings. The teacher patrols. Pick your snack, wait for an opening, and put it away before they turn around.</p>
+            <div class="game-actions">
+              <a class="btn-play" href="https://knowhy.itch.io/classroom-snacks" target="_blank" rel="noopener noreferrer" data-i18n="playNow">Play now ↗</a>
+              <a class="game-more" href="./classroom-snacks/" data-i18n="gameMore">See the game →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game-card" data-group="puzzle">
+          <a class="g-tile" href="./find-hidden-object/" aria-label="See the game →" data-i18n-aria="gameMore">
+            <img src="./find-hidden-object/shots/en.png" data-loc-base="/find-hidden-object/shots" width="390" height="844" alt="Hidden Object gameplay screenshot" data-i18n-alt="hoAlt" loading="eager" />
+          </a>
+          <div class="game-copy">
+            <div class="g-tags">
+              <span class="g-cat" data-i18n="catSeek">Hidden Object</span>
+              <span class="g-tag" data-i18n="hoTag">Zoom &amp; seek · 2 scenes</span>
+            </div>
+            <h3><a href="./find-hidden-object/" data-i18n="hoTitle">Hidden Object</a></h3>
+            <p data-i18n="hoDesc">Zoom into cozy hand-painted scenes and cross off every item on the list before the clock runs out.</p>
+            <div class="game-actions">
+              <a class="btn-play" href="https://knowhy.itch.io/find-hidden-object" target="_blank" rel="noopener noreferrer" data-i18n="playNow">Play now ↗</a>
+              <a class="game-more" href="./find-hidden-object/" data-i18n="gameMore">See the game →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game-card" data-group="puzzle">
+          <a class="g-tile" href="./plant-jigsaw/" aria-label="See the game →" data-i18n-aria="gameMore">
+            <img src="./plant-jigsaw/shots/en.png" data-loc-base="/plant-jigsaw/shots" width="390" height="844" alt="Jigsaw gameplay screenshot" data-i18n-alt="jgAlt" loading="eager" />
+          </a>
+          <div class="game-copy">
+            <div class="g-tags">
+              <span class="g-cat" data-i18n="catPuzzle">Jigsaw</span>
+              <span class="g-tag" data-i18n="jgTag">8 paintings · up to 100 pieces</span>
+            </div>
+            <h3><a href="./plant-jigsaw/" data-i18n="jgTitle">Jigsaw</a></h3>
+            <p data-i18n="jgDesc">Eight hand-painted pictures, up to 100 pieces, snap-tolerance dragging, and a shared daily puzzle.</p>
+            <div class="game-actions">
+              <a class="btn-play" href="https://knowhy.itch.io/plant-jigsaw" target="_blank" rel="noopener noreferrer" data-i18n="playNow">Play now ↗</a>
+              <a class="game-more" href="./plant-jigsaw/" data-i18n="gameMore">See the game →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game-card" data-group="puzzle">
+          <a class="g-tile" href="./plant-memory-flip/" aria-label="See the game →" data-i18n-aria="gameMore">
+            <img class="g-shot-raw" src="./plant-memory-flip/shots/en.png" data-loc-base="/plant-memory-flip/shots" width="390" height="844" alt="Plant Memory Flip gameplay screenshot" data-i18n-alt="mmAlt" loading="lazy" />
+          </a>
+          <div class="game-copy">
+            <div class="g-tags">
+              <span class="g-cat" data-i18n="catMemory">Memory</span>
+              <span class="g-tag" data-i18n="mmTag">18 plants · 3 difficulties</span>
+            </div>
+            <h3><a href="./plant-memory-flip/" data-i18n="mmTitle">Plant Memory Flip</a></h3>
+            <p data-i18n="mmDesc">Flip two of a kind from 18 office plants. Three difficulties, picture-word mode, and a daily deck.</p>
+            <div class="game-actions">
+              <a class="btn-play" href="https://knowhy.itch.io/plant-memory-flip" target="_blank" rel="noopener noreferrer" data-i18n="playNow">Play now ↗</a>
+              <a class="game-more" href="./plant-memory-flip/" data-i18n="gameMore">See the game →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game-card" data-group="puzzle">
+          <a class="g-tile" href="./plant-nonogram/" aria-label="See the game →" data-i18n-aria="gameMore">
+            <img src="./plant-nonogram/shots/en.png" data-loc-base="/plant-nonogram/shots" width="390" height="844" alt="Nonogram · Plant Logic Puzzles gameplay screenshot" data-i18n-alt="ngAlt" loading="lazy" />
+          </a>
+          <div class="game-copy">
+            <div class="g-tags">
+              <span class="g-cat" data-i18n="catLogic">Logic Puzzle</span>
+              <span class="g-tag" data-i18n="ngTag">300 puzzles · 5×5 to 15×15</span>
+            </div>
+            <h3><a href="./plant-nonogram/" data-i18n="ngTitle">Nonogram · Plant Logic Puzzles</a></h3>
+            <p data-i18n="ngDesc">300 logic-verified nonogram puzzles from 5×5 to 15×15 — reveal the pixel plant.</p>
+            <div class="game-actions">
+              <a class="btn-play" href="https://knowhy.itch.io/plant-nonogram" target="_blank" rel="noopener noreferrer" data-i18n="playNow">Play now ↗</a>
+              <a class="game-more" href="./plant-nonogram/" data-i18n="gameMore">See the game →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game-card" data-group="casual">
+          <a class="g-tile" href="./plant-coloring/" aria-label="See the game →" data-i18n-aria="gameMore">
+            <img src="./plant-coloring/shots/en.png" data-loc-base="/plant-coloring/shots" width="390" height="844" alt="Plant Coloring gameplay screenshot" data-i18n-alt="cnAlt" loading="lazy" />
+          </a>
+          <div class="game-copy">
+            <div class="g-tags">
+              <span class="g-cat" data-i18n="catColoring">Cozy Coloring</span>
+              <span class="g-tag" data-i18n="cnTag">24 paintings · 45-60 regions</span>
+            </div>
+            <h3><a href="./plant-coloring/" data-i18n="cnTitle">Plant Coloring</a></h3>
+            <p data-i18n="cnDesc">Color by number across 24 real office plants and collect their care cards.</p>
+            <div class="game-actions">
+              <a class="btn-play" href="https://knowhy.itch.io/plant-coloring" target="_blank" rel="noopener noreferrer" data-i18n="playNow">Play now ↗</a>
+              <a class="game-more" href="./plant-coloring/" data-i18n="gameMore">See the game →</a>
+            </div>
+          </div>
+        </article>
       </div>
       <p class="catalog-note" data-i18n="catalogNote">More KNOWHY games will join the collection. Each will have its own story and play links.</p>
     </section>
+
     <section id="studio" class="studio">
-      <div class="studio-inner"><p class="kicker" data-i18n="aboutKicker">ABOUT THE SITE</p><div class="studio-row"><div class="studio-heading"><h2 data-i18n="aboutTitle">A home for our games.</h2><p class="studio-count" data-i18n="aboutCount">6 games in the catalog so far — every one playable in the browser.</p></div><p class="studio-text" data-i18n="aboutBody">Explore each game here, then follow its platform link to play. This site is a catalog, not a playable game host.</p></div></div>
+      <div class="studio-inner">
+        <div class="studio-row">
+          <div class="studio-heading">
+            <p class="kicker" data-i18n="aboutKicker">ABOUT THE SITE</p>
+            <h2 data-i18n="aboutTitle">A home for our games.</h2>
+            <p class="studio-count" data-i18n="aboutCount">6 games in the catalog so far — every one playable in the browser.</p>
+            <p class="studio-text" data-i18n="aboutBody">Explore each game here, then follow its platform link to play. This site is a catalog, not a playable game host.</p>
+          </div>
+          <aside class="dev-callout" aria-label="Companion tools for game developers">
+            <p class="dev-kicker" data-i18n="devKicker">FOR GAME DEVS</p>
+            <h3 data-i18n="devTitle">Building your own web game?</h3>
+            <p class="dev-body" data-i18n="devBody">Explore two companion tools from KNOWHY that help polish game sprites and interfaces:</p>
+            <div class="dev-grid">
+              <a class="dev-card" href="https://pixjuice.knowhy.net/">
+                <span class="dev-card-title" data-i18n="sitePixjuice">Pixel VFX Recolor</span>
+                <span class="dev-card-host">pixjuice.knowhy.net ↗</span>
+                <span class="dev-card-desc" data-i18n="devPixjuiceDesc">Recolor pixel VFX sprites &amp; explore game-feel recipes</span>
+              </a>
+              <a class="dev-card" href="https://design.knowhy.net/">
+                <span class="dev-card-title" data-i18n="siteDesign">UI Design Techniques</span>
+                <span class="dev-card-host">design.knowhy.net ↗</span>
+                <span class="dev-card-desc" data-i18n="devDesignDesc">Practical UI design and layout techniques for cleaner interfaces</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="footer"><div class="foot-bottom"><strong data-i18n="footerFamily">KNOWHY family sites</strong><span><a href="https://lab.knowhy.net/">Knowhy Lab</a> · <a href="https://knowhy.net/">KNOWHY</a></span></div><div class="foot-bottom"><strong>KNOWHY GAMES</strong><span>© 2026 KNOWHY GAMES</span><span><a href="#games" data-i18n="navAll">All games</a> · <a href="https://knowhy.net/" data-i18n="footerBack">Back to KNOWHY</a></span></div></footer>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-row">
+          <a class="brand" href="./"><span class="brand-knowhy">KNOWHY</span><span class="brand-slash" aria-hidden="true">/</span><span class="brand-sub">Games</span></a>
+          <span class="footer-domain">game.knowhy.net</span>
+        </div>
+        <div class="footer-dev-hint">
+          <span data-i18n="devKicker">FOR GAME DEVS</span>
+          <a href="https://pixjuice.knowhy.net/"><span data-i18n="sitePixjuice">Pixel VFX Recolor</span> · pixjuice.knowhy.net</a>
+          <a href="https://design.knowhy.net/"><span data-i18n="siteDesign">UI Design Techniques</span> · design.knowhy.net</a>
+        </div>
+      </div>
+
+      <div class="footer-net-block">
+        <p class="footer-net-title" data-i18n="footerFamily">KNOWHY family sites</p>
+        <nav class="footer-net-grid" aria-label="KNOWHY 13-site functional network" data-i18n-aria="netAria">
+          <a class="footer-net-link" href="https://knowhy.net/"><span class="footer-net-name" data-i18n="siteNav">Curated Directory</span><span class="footer-net-host">knowhy.net</span></a>
+          <a class="footer-net-link" href="https://design.knowhy.net/"><span class="footer-net-name" data-i18n="siteDesign">UI Design Techniques</span><span class="footer-net-host">design.knowhy.net</span></a>
+          <a class="footer-net-link" href="https://pixjuice.knowhy.net/"><span class="footer-net-name" data-i18n="sitePixjuice">Pixel VFX Recolor</span><span class="footer-net-host">pixjuice.knowhy.net</span></a>
+          <a class="footer-net-link" href="https://news.knowhy.net/"><span class="footer-net-name" data-i18n="siteNews">AI News Flashes</span><span class="footer-net-host">news.knowhy.net</span></a>
+          <a class="footer-net-link" href="https://lab.knowhy.net/"><span class="footer-net-name" data-i18n="siteLab">AI Tutorials</span><span class="footer-net-host">lab.knowhy.net</span></a>
+          <a class="footer-net-link" href="https://models.knowhy.net/"><span class="footer-net-name" data-i18n="siteModels">AI Model Specs &amp; Pricing</span><span class="footer-net-host">models.knowhy.net</span></a>
+          <a class="footer-net-link" href="https://scope.knowhy.net/"><span class="footer-net-name" data-i18n="siteScope">Startup &amp; Funding Radar</span><span class="footer-net-host">scope.knowhy.net</span></a>
+          <a class="footer-net-link" href="https://apps.knowhy.net/"><span class="footer-net-name" data-i18n="siteApps">Extensions &amp; Utility Apps</span><span class="footer-net-host">apps.knowhy.net</span></a>
+          <a class="footer-net-link" href="https://parse.knowhy.net/"><span class="footer-net-name" data-i18n="siteParse">Video Transcript Parser</span><span class="footer-net-host">parse.knowhy.net</span></a>
+          <a class="footer-net-link" href="https://reset.knowhy.net/"><span class="footer-net-name" data-i18n="siteReset">Quota Reset Monitor</span><span class="footer-net-host">reset.knowhy.net</span></a>
+          <a class="footer-net-link" href="https://noaitell.com/"><span class="footer-net-name" data-i18n="siteNoaitell">AI Text Cleaner</span><span class="footer-net-host">noaitell.com</span></a>
+          <a class="footer-net-link" href="https://game.knowhy.net/" aria-current="page"><span class="footer-net-name" data-i18n="siteGames">Mini Web Games</span><span class="footer-net-host">game.knowhy.net</span></a>
+          <a class="footer-net-link" href="https://mail.knowhy.net/"><span class="footer-net-name" data-i18n="siteMail">Temp Mail Service</span><span class="footer-net-host">mail.knowhy.net</span></a>
+        </nav>
+      </div>
+
+      <div class="foot-bottom">
+        <span><strong>KNOWHY GAMES</strong> · © 2026 game.knowhy.net</span>
+        <span class="foot-links">
+          <a href="#games" data-i18n="navAll">All games</a>
+          <a href="./privacy/" data-i18n="navPrivacy">Privacy</a>
+          <a href="https://knowhy.net/" data-i18n="footerBack">Back to KNOWHY</a>
+        </span>
+      </div>
+    </div>
+  </footer>
   <script type="module" src="./main.js"></script>
 </body>
 </html>

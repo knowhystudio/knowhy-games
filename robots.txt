@@ -23,6 +23,9 @@
 # RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT
 # AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.
 
+User-agent: *
+Allow: /
+
 # AI crawler policy (GEO): explicitly allow major AI crawlers for AI-search citation
 User-agent: GPTBot
 Allow: /
@@ -44,3 +47,5 @@ Allow: /
 
 User-agent: Bytespider
 Allow: /
+
+Sitemap: https://game.knowhy.net/sitemap.xml

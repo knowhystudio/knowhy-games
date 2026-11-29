@@ -2010,3 +2010,6 @@ const UI_FIX_I18N = {
   },
 };
 for (const [loc, dict] of Object.entries(UI_FIX_I18N)) Object.assign(translations[loc] ??= {}, dict);
+
+import { R1_I18N } from './locale-r1.js';
+for (const [loc, dict] of Object.entries(R1_I18N)) Object.assign(translations[loc] ??= {}, dict);

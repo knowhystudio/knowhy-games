@@ -101,3 +101,34 @@ test('game detail offers both verified play platforms in every locale', () => {
     assert.match(translations[locale].detailPlayPlaygama, /Playgama/i, locale);
   }
 });
+
+test('every public page including privacy has canonical, OG, Twitter, JSON-LD, and 13-site network', () => {
+  const withPrivacy = [...allPages, join(siteRoot, 'privacy/index.html')];
+  const expectedSites = [
+    'https://knowhy.net/',
+    'https://design.knowhy.net/',
+    'https://pixjuice.knowhy.net/',
+    'https://news.knowhy.net/',
+    'https://lab.knowhy.net/',
+    'https://models.knowhy.net/',
+    'https://scope.knowhy.net/',
+    'https://apps.knowhy.net/',
+    'https://parse.knowhy.net/',
+    'https://reset.knowhy.net/',
+    'https://noaitell.com/',
+    'https://game.knowhy.net/',
+    'https://mail.knowhy.net/',
+  ];
+  for (const path of withPrivacy) {
+    const html = readFileSync(path, 'utf8');
+    assert.match(html, /<link rel="canonical" href="https:\/\/game\.knowhy\.net\/[^"]*"\s*\/>/, `${path}: canonical`);
+    assert.doesNotMatch(html, /zzz123hash\.github\.io/, `${path}: old github.io domain`);
+    assert.match(html, /property="og:title"/, `${path}: og:title`);
+    assert.match(html, /name="twitter:card"/, `${path}: twitter:card`);
+    assert.match(html, /type="application\/ld\+json"/, `${path}: json-ld`);
+    assert.match(html, /data-i18n="navPrivacy"/, `${path}: privacy footer link`);
+    for (const url of expectedSites) {
+      assert.ok(html.includes(`href="${url}"`), `${path}: missing network site ${url}`);
+    }
+  }
+});
