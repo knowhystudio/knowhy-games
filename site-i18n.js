@@ -15,21 +15,28 @@ export function onLocaleChange(listener) {
 
 function applyLocale() {
   document.documentElement.lang = locale;
-  document.documentElement.dataset.localeReady = 'true';
   const titleKey = document.body.dataset.titleKey || (document.body.dataset.page === 'detail' ? 'detailTitleMeta' : 'homeTitleMeta');
   const descKey = document.body.dataset.descKey || (document.body.dataset.page === 'detail' ? 'detailDescriptionMeta' : 'homeDescriptionMeta');
-  document.title = t(titleKey);
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t(descKey));
+  const title = t(titleKey);
+  const description = t(descKey);
+  document.title = title;
+  document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach((node) => {
+    node.content = title;
+  });
+  document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach((node) => {
+    node.content = description;
+  });
   document.querySelectorAll('[data-i18n]').forEach((node) => { node.textContent = t(node.dataset.i18n); });
   document.querySelectorAll('[data-i18n-aria]').forEach((node) => { node.setAttribute('aria-label', t(node.dataset.i18nAria)); });
   document.querySelectorAll('[data-i18n-alt]').forEach((node) => { node.setAttribute('alt', t(node.dataset.i18nAlt)); });
   document.querySelectorAll('img[data-loc-base]').forEach((node) => {
     const target = node.dataset.locBase + '/' + locale + '.png';
-    if (node.getAttribute('src') === target) return;
+    if (node.src === new URL(target, document.baseURI).href) return;
     node.onerror = () => { node.onerror = null; node.src = node.dataset.locBase + '/en.png'; };
     node.src = target;
   });
   document.querySelectorAll('[data-language-select]').forEach((node) => { node.value = locale; });
+  document.documentElement.dataset.localeReady = 'true';
 }
 
 export function setLocale(nextLocale) {

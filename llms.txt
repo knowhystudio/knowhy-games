@@ -4,10 +4,15 @@
 
 ## 收录游戏
 - Classroom Snacks（课堂偷吃）：单人潜行吃零食小游戏: https://game.knowhy.net/classroom-snacks/
+- Hidden Object（找物）：在手绘场景中寻找清单上的物品: https://game.knowhy.net/find-hidden-object/
+- Jigsaw（拼图）：手绘拼图与每日挑战: https://game.knowhy.net/plant-jigsaw/
+- Plant Memory Flip（植物记忆翻牌）：配对 18 种办公植物: https://game.knowhy.net/plant-memory-flip/
+- Nonogram（植物数织）：根据行列线索还原像素植物: https://game.knowhy.net/plant-nonogram/
+- Plant Coloring（植物涂色）：按数字为办公植物上色: https://game.knowhy.net/plant-coloring/
+- 关于本站: https://game.knowhy.net/#studio
+- 隐私: https://game.knowhy.net/privacy/
 - 网站地图: https://game.knowhy.net/sitemap.xml
 
 ## KNOWHY 系列站点
 - KNOWHY 主页（个人网络空间入口）: https://knowhy.net/
 - Knowhy Lab（中文 AI 资讯）: https://lab.knowhy.net/
-- Video Insight（视频解析与文稿整理）: https://parse.knowhy.net/
-- Reset Radar（Codex 额度重置追踪）: https://reset.knowhy.net/

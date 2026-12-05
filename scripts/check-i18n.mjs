@@ -15,6 +15,7 @@ const pages = [
   'plant-memory-flip/index.html',
   'plant-nonogram/index.html',
   'plant-coloring/index.html',
+  'privacy/index.html',
 ];
 const problems = [];
 const note = (msg) => problems.push(msg);
