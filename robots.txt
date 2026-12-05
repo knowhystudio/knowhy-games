@@ -44,3 +44,5 @@ Allow: /
 
 User-agent: Bytespider
 Allow: /
+
+Sitemap: https://game.knowhy.net/sitemap.xml

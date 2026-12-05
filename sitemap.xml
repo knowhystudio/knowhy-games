@@ -1,18 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://game.knowhy.net/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://game.knowhy.net/classroom-snacks/</loc>
-    <loc>https://game.knowhy.net/find-hidden-object/</loc>
-    <loc>https://game.knowhy.net/plant-jigsaw/</loc>
-    <loc>https://game.knowhy.net/plant-memory-flip/</loc>
-    <loc>https://game.knowhy.net/plant-nonogram/</loc>
-    <loc>https://game.knowhy.net/plant-coloring/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://game.knowhy.net/</loc></url>
+  <url><loc>https://game.knowhy.net/classroom-snacks/</loc></url>
+  <url><loc>https://game.knowhy.net/find-hidden-object/</loc></url>
+  <url><loc>https://game.knowhy.net/plant-jigsaw/</loc></url>
+  <url><loc>https://game.knowhy.net/plant-memory-flip/</loc></url>
+  <url><loc>https://game.knowhy.net/plant-nonogram/</loc></url>
+  <url><loc>https://game.knowhy.net/plant-coloring/</loc></url>
+  <url><loc>https://game.knowhy.net/privacy/</loc></url>
 </urlset>

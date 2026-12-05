@@ -2010,3 +2010,120 @@ const UI_FIX_I18N = {
   },
 };
 for (const [loc, dict] of Object.entries(UI_FIX_I18N)) Object.assign(translations[loc] ??= {}, dict);
+
+const catalogCopy = {
+  en: ['Browser games', 'Play free puzzles and short games on itch.io. No download needed.', 'Details', 'Privacy', 'Play ↗'],
+  'zh-CN': ['网页小游戏', '免费益智游戏和休闲小游戏，打开 itch.io 即玩，无需下载。', '详情', '隐私', '开玩 ↗'],
+  ja: ['ブラウザゲーム', '無料のパズルやミニゲームを itch.io で。ダウンロード不要です。', '詳細', 'プライバシー', 'プレイ ↗'],
+  ko: ['브라우저 게임', 'itch.io에서 무료 퍼즐과 미니 게임을 즐기세요. 다운로드가 필요 없어요.', '자세히', '개인정보 보호', '플레이 ↗'],
+  es: ['Juegos de navegador', 'Juega gratis a puzles y minijuegos en itch.io, sin descargas.', 'Detalles', 'Privacidad', 'Jugar ↗'],
+  'pt-BR': ['Jogos de navegador', 'Jogue quebra-cabeças e minijogos grátis no itch.io, sem baixar nada.', 'Detalhes', 'Privacidade', 'Jogar ↗'],
+  fr: ['Jeux sur navigateur', 'Jouez gratuitement à des puzzles et mini-jeux sur itch.io, sans téléchargement.', 'Détails', 'Confidentialité', 'Jouer ↗'],
+  de: ['Browserspiele', 'Spiele kostenlose Rätsel und Minispiele auf itch.io. Kein Download nötig.', 'Details', 'Datenschutz', 'Spielen ↗'],
+  ru: ['Браузерные игры', 'Играйте в бесплатные головоломки и мини-игры на itch.io без скачивания.', 'Подробнее', 'Конфиденциальность', 'Играть ↗'],
+  th: ['เกมบนเบราว์เซอร์', 'เล่นเกมปริศนาและมินิเกมฟรีบน itch.io โดยไม่ต้องดาวน์โหลด', 'รายละเอียด', 'ความเป็นส่วนตัว', 'เล่น ↗'],
+  vi: ['Trò chơi trên trình duyệt', 'Chơi game giải đố và trò chơi ngắn miễn phí trên itch.io, không cần tải xuống.', 'Chi tiết', 'Quyền riêng tư', 'Chơi ↗'],
+  id: ['Game browser', 'Mainkan puzzle dan minigame gratis di itch.io tanpa unduhan.', 'Detail', 'Privasi', 'Main ↗'],
+  tr: ['Tarayıcı oyunları', 'itch.io’da ücretsiz bulmacalar ve mini oyunlar oyna. İndirme gerekmez.', 'Ayrıntılar', 'Gizlilik', 'Oyna ↗'],
+  pl: ['Gry przeglądarkowe', 'Graj w darmowe łamigłówki i minigry na itch.io bez pobierania.', 'Szczegóły', 'Prywatność', 'Graj ↗'],
+};
+for (const locale of SUPPORTED_LOCALES) {
+  const [homeTitle, homeLead, gameDetails, navPrivacy, gamePlay] = catalogCopy[locale];
+  Object.assign(translations[locale], {
+    homeTitle, homeLead, gameDetails, navPrivacy, gamePlay,
+    homeTitleMeta: `${homeTitle} · KNOWHY GAMES`,
+    homeDescriptionMeta: homeLead,
+    privacyTitleMeta: `${navPrivacy} · KNOWHY GAMES`,
+  });
+}
+
+const privacyCopy = {
+  en: [
+    'This notice covers the KNOWHY Games catalog at game.knowhy.net.',
+    'The catalog requires no account. It saves your language choice in this browser’s local storage (knowhy.games.language). Clear the site’s browser data to reset it.',
+    'Cloudflare delivers the site and may process request data for security and performance. The live site may use Cloudflare Web Analytics to measure visits and page performance.',
+    'Games open on itch.io or Playgama. Each platform’s own privacy policy covers gameplay and any cookies or data it collects.',
+  ],
+  'zh-CN': [
+    '本说明适用于 game.knowhy.net 的 KNOWHY 游戏目录。',
+    '浏览目录无需账号。语言选择保存在当前浏览器的本地存储中（knowhy.games.language），清除本站的浏览器数据即可重置。',
+    '本站由 Cloudflare 提供分发服务，Cloudflare 可能为安全与性能处理请求数据。线上站点可能使用 Cloudflare Web Analytics 衡量访问量与页面性能。',
+    '游戏在 itch.io 或 Playgama 打开。游玩以及相关 Cookie 和数据收集适用各平台自己的隐私政策。',
+  ],
+  ja: [
+    'この通知は game.knowhy.net の KNOWHY ゲームカタログに適用されます。',
+    'アカウントは不要です。言語設定はブラウザのローカルストレージ（knowhy.games.language）に保存され、サイトデータの削除でリセットできます。',
+    'Cloudflare がサイトを配信し、安全性やパフォーマンスのためにリクエストデータを処理する場合があります。公開サイトでは、訪問数や表示速度の計測に Cloudflare Web Analytics を使用する場合があります。',
+    'ゲームは itch.io または Playgama で開きます。プレイ、Cookie、データ収集には各プラットフォームのプライバシーポリシーが適用されます。',
+  ],
+  ko: [
+    '이 안내는 game.knowhy.net의 KNOWHY 게임 목록에 적용됩니다.',
+    '계정은 필요하지 않습니다. 언어 설정은 브라우저의 로컬 저장소(knowhy.games.language)에 저장되며 사이트 데이터를 삭제하면 초기화됩니다.',
+    'Cloudflare는 사이트를 제공하며 보안과 성능을 위해 요청 데이터를 처리할 수 있습니다. 공개 사이트는 방문과 페이지 성능을 측정하기 위해 Cloudflare Web Analytics를 사용할 수 있습니다.',
+    '게임은 itch.io 또는 Playgama에서 열립니다. 게임 플레이, 쿠키 및 데이터 수집에는 각 플랫폼의 개인정보 처리방침이 적용됩니다.',
+  ],
+  es: [
+    'Este aviso se aplica al catálogo de KNOWHY Games en game.knowhy.net.',
+    'No necesitas una cuenta. Tu idioma se guarda en el almacenamiento local del navegador (knowhy.games.language). Borra los datos del sitio para restablecerlo.',
+    'Cloudflare sirve el sitio y puede procesar datos de solicitudes por seguridad y rendimiento. El sitio público puede usar Cloudflare Web Analytics para medir visitas y rendimiento.',
+    'Los juegos se abren en itch.io o Playgama. El juego, las cookies y los datos recopilados se rigen por la política de cada plataforma.',
+  ],
+  'pt-BR': [
+    'Este aviso vale para o catálogo KNOWHY Games em game.knowhy.net.',
+    'Não é preciso criar conta. O idioma fica no armazenamento local do navegador (knowhy.games.language). Limpe os dados do site para redefinir a preferência.',
+    'A Cloudflare entrega o site e pode processar dados de requisições para segurança e desempenho. O site público pode usar Cloudflare Web Analytics para medir visitas e desempenho.',
+    'Os jogos abrem no itch.io ou no Playgama. As partidas, os cookies e a coleta de dados seguem a política de privacidade de cada plataforma.',
+  ],
+  fr: [
+    'Cet avis concerne le catalogue KNOWHY Games sur game.knowhy.net.',
+    'Aucun compte n’est requis. Votre choix de langue est enregistré dans le stockage local du navigateur (knowhy.games.language). Effacez les données du site pour le réinitialiser.',
+    'Cloudflare distribue le site et peut traiter les données des requêtes pour la sécurité et les performances. Le site public peut utiliser Cloudflare Web Analytics pour mesurer les visites et les performances.',
+    'Les jeux s’ouvrent sur itch.io ou Playgama. Le jeu, les cookies et les données collectées relèvent de la politique de chaque plateforme.',
+  ],
+  de: [
+    'Dieser Hinweis gilt für den KNOWHY Games-Katalog auf game.knowhy.net.',
+    'Ein Konto ist nicht erforderlich. Die Sprachwahl wird lokal im Browser gespeichert (knowhy.games.language). Lösche die Websitedaten, um sie zurückzusetzen.',
+    'Cloudflare liefert die Website aus und kann Anfragedaten für Sicherheit und Leistung verarbeiten. Die öffentliche Website kann Cloudflare Web Analytics zur Messung von Besuchen und Leistung verwenden.',
+    'Spiele öffnen sich auf itch.io oder Playgama. Für Spiel, Cookies und erhobene Daten gelten die Datenschutzbestimmungen der jeweiligen Plattform.',
+  ],
+  ru: [
+    'Эта информация относится к каталогу KNOWHY Games на game.knowhy.net.',
+    'Аккаунт не нужен. Язык сохраняется в локальном хранилище браузера (knowhy.games.language). Чтобы сбросить настройку, очистите данные сайта.',
+    'Cloudflare обеспечивает работу сайта и может обрабатывать данные запросов для безопасности и производительности. На публичном сайте может использоваться Cloudflare Web Analytics для измерения посещаемости и скорости.',
+    'Игры открываются на itch.io или Playgama. Игровые данные, файлы cookie и их сбор регулируются политикой каждой платформы.',
+  ],
+  th: [
+    'ประกาศนี้ใช้กับแคตตาล็อก KNOWHY Games ที่ game.knowhy.net',
+    'ไม่ต้องมีบัญชี ตัวเลือกภาษาจะถูกบันทึกในที่เก็บข้อมูลของเบราว์เซอร์ (knowhy.games.language) ล้างข้อมูลเว็บไซต์เพื่อรีเซ็ตได้',
+    'Cloudflare ให้บริการเว็บไซต์และอาจประมวลผลข้อมูลคำขอเพื่อความปลอดภัยและประสิทธิภาพ เว็บไซต์สาธารณะอาจใช้ Cloudflare Web Analytics เพื่อวัดการเข้าชมและประสิทธิภาพ',
+    'เกมจะเปิดบน itch.io หรือ Playgama การเล่น คุกกี้ และการเก็บข้อมูลอยู่ภายใต้นโยบายความเป็นส่วนตัวของแต่ละแพลตฟอร์ม',
+  ],
+  vi: [
+    'Thông báo này áp dụng cho danh mục KNOWHY Games tại game.knowhy.net.',
+    'Không cần tài khoản. Tùy chọn ngôn ngữ được lưu trong bộ nhớ cục bộ của trình duyệt (knowhy.games.language). Hãy xóa dữ liệu trang web để đặt lại.',
+    'Cloudflare phân phối trang web và có thể xử lý dữ liệu yêu cầu để bảo đảm an ninh và hiệu suất. Trang công khai có thể dùng Cloudflare Web Analytics để đo lượt truy cập và hiệu suất.',
+    'Trò chơi mở trên itch.io hoặc Playgama. Việc chơi, cookie và dữ liệu thu thập tuân theo chính sách riêng tư của từng nền tảng.',
+  ],
+  id: [
+    'Pemberitahuan ini berlaku untuk katalog KNOWHY Games di game.knowhy.net.',
+    'Katalog tidak memerlukan akun. Pilihan bahasa disimpan di penyimpanan lokal browser (knowhy.games.language). Hapus data situs untuk mengatur ulang pilihan.',
+    'Cloudflare menyajikan situs dan dapat memproses data permintaan demi keamanan dan kinerja. Situs publik dapat memakai Cloudflare Web Analytics untuk mengukur kunjungan dan kinerja.',
+    'Game dibuka di itch.io atau Playgama. Permainan, cookie, dan pengumpulan data tunduk pada kebijakan privasi tiap platform.',
+  ],
+  tr: [
+    'Bu bildirim, game.knowhy.net adresindeki KNOWHY Games kataloğu için geçerlidir.',
+    'Hesap gerekmez. Dil tercihi tarayıcının yerel depolamasına (knowhy.games.language) kaydedilir. Tercihi sıfırlamak için site verilerini temizleyin.',
+    'Siteyi Cloudflare sunar ve güvenlik ile performans için istek verilerini işleyebilir. Canlı site, ziyaretleri ve performansı ölçmek için Cloudflare Web Analytics kullanabilir.',
+    'Oyunlar itch.io veya Playgama’da açılır. Oyun, çerezler ve toplanan veriler her platformun kendi gizlilik politikasına tabidir.',
+  ],
+  pl: [
+    'Ta informacja dotyczy katalogu KNOWHY Games w domenie game.knowhy.net.',
+    'Konto nie jest wymagane. Wybór języka zapisuje się w pamięci lokalnej przeglądarki (knowhy.games.language). Wyczyść dane witryny, aby go zresetować.',
+    'Cloudflare dostarcza witrynę i może przetwarzać dane żądań na potrzeby bezpieczeństwa i wydajności. Witryna publiczna może używać Cloudflare Web Analytics do pomiaru wizyt i wydajności.',
+    'Gry otwierają się w itch.io lub Playgama. Rozgrywka, pliki cookie i zbierane dane podlegają polityce prywatności danej platformy.',
+  ],
+};
+for (const locale of SUPPORTED_LOCALES) {
+  const [privacyIntro, privacyStorage, privacyHosting, privacyPlatforms] = privacyCopy[locale];
+  Object.assign(translations[locale], { privacyIntro, privacyStorage, privacyHosting, privacyPlatforms });
+}

@@ -3,10 +3,80 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Discover indie games from KNOWHY GAMES, explore Classroom Snacks, and find where to play." />
+  <meta name="description" content="Play free puzzles and short games on itch.io. No download needed." />
   <meta name="theme-color" content="#f4efe3" />
-  <title>KNOWHY GAMES · Indie games</title>
+  <title>Browser games · KNOWHY GAMES</title>
+  <link rel="canonical" href="https://game.knowhy.net/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KNOWHY GAMES" />
+  <meta property="og:url" content="https://game.knowhy.net/" />
+  <meta property="og:title" content="Browser games · KNOWHY GAMES" />
+  <meta property="og:description" content="Play free puzzles and short games on itch.io. No download needed." />
+  <meta property="og:image" content="https://game.knowhy.net/menu-key-art-v1.png" />
+  <meta property="og:image:alt" content="Classroom Snacks illustrated classroom scene with a child sneaking food" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Browser games · KNOWHY GAMES" />
+  <meta name="twitter:description" content="Play free puzzles and short games on itch.io. No download needed." />
+  <meta name="twitter:image" content="https://game.knowhy.net/menu-key-art-v1.png" />
+  <meta name="twitter:image:alt" content="Classroom Snacks illustrated classroom scene with a child sneaking food" />
   <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://game.knowhy.net/#website",
+        "name": "KNOWHY GAMES",
+        "url": "https://game.knowhy.net/",
+        "description": "Play free puzzles and short games on itch.io. No download needed."
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://game.knowhy.net/#games",
+        "name": "Browser games",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Classroom Snacks",
+            "url": "https://game.knowhy.net/classroom-snacks/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Hidden Object",
+            "url": "https://game.knowhy.net/find-hidden-object/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Jigsaw",
+            "url": "https://game.knowhy.net/plant-jigsaw/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Plant Memory Flip",
+            "url": "https://game.knowhy.net/plant-memory-flip/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "Nonogram · Plant Logic Puzzles",
+            "url": "https://game.knowhy.net/plant-nonogram/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "Plant Coloring",
+            "url": "https://game.knowhy.net/plant-coloring/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-page="home">
   <header class="nav">
@@ -20,52 +90,111 @@
     </nav>
   </header>
   <main>
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow" data-i18n="homeEyebrow">KNOWHY GAMES / A small game studio</p>
-          <h1 class="hero-title" data-i18n="homeTitle">Small games. Big moments.</h1>
-          <p class="hero-sub" data-i18n="homeLead">A growing collection of playful worlds. Find a game, learn its story, and choose where to play.</p>
-          <a class="btn" href="#games" data-i18n="homeExplore">Explore games ↓</a>
-        </div>
-        <div class="hero-playfield" aria-hidden="true"><span class="playfield-orbit orbit-one"></span><span class="playfield-orbit orbit-two"></span><span class="playfield-tile tile-one">✦</span><span class="playfield-tile tile-two">◈</span><span class="playfield-tile tile-three">●</span><span class="playfield-spark spark-one">✳</span><span class="playfield-spark spark-two">✦</span></div>
+    <section id="games" class="games" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <h1 id="catalog-title" data-i18n="homeTitle">Browser games</h1>
+        <p data-i18n="homeLead">Play free puzzles and short games on itch.io. No download needed.</p>
       </div>
-    </section>
-    <section id="games" class="games">
-      <div class="section-head"><p class="kicker" data-i18n="gamesKicker">THE COLLECTION</p><h2 data-i18n="gamesTitle">Explore the collection</h2></div>
       <div class="game-grid">
-        <a class="game-card" href="./classroom-snacks/" aria-label="View Classroom Snacks" data-i18n-aria="gameMore">
-          <div class="g-tile"><img src="./classroom.png" width="390" height="844" alt="Classroom Snacks gameplay screenshot" data-i18n-alt="detailImageAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="gameTag">Solo · light strategy · playtest</span><h3 data-i18n="gameTitle">Classroom Snacks</h3><p data-i18n="gameDescription">The bell rings. The teacher patrols. Pick your snack, wait for an opening, and put it away before they turn around.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        <a class="game-card" href="./find-hidden-object/" aria-label="See the game" data-i18n-aria="gameMore">
-          <div class="g-tile"><img src="./find-hidden-object/shots/en.png" data-loc-base="/find-hidden-object/shots" width="390" height="844" alt="Hidden Object gameplay screenshot" data-i18n-alt="hoAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="hoTag">Zoom &amp; seek · 2 scenes</span><h3 data-i18n="hoTitle">Hidden Object</h3><p data-i18n="hoDesc">Zoom into cozy hand-painted scenes and cross off every item on the list before the clock runs out.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        </a>
-<a class="game-card" href="./plant-jigsaw/" aria-label="See the game" data-i18n-aria="gameMore">
-          <div class="g-tile"><img src="./plant-jigsaw/shots/en.png" data-loc-base="/plant-jigsaw/shots" width="390" height="844" alt="Jigsaw gameplay screenshot" data-i18n-alt="jgAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="jgTag">8 paintings · up to 100 pieces</span><h3 data-i18n="jgTitle">Jigsaw</h3><p data-i18n="jgDesc">Eight hand-painted pictures, up to 100 pieces, snap-tolerance dragging, and a shared daily puzzle.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        </a>
-<a class="game-card" href="./plant-memory-flip/" aria-label="See the game" data-i18n-aria="gameMore">
-          <div class="g-tile"><img class="g-shot-raw" src="./plant-memory-flip/shots/en.png" data-loc-base="/plant-memory-flip/shots" width="390" height="844" alt="Plant Memory Flip gameplay screenshot" data-i18n-alt="mmAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="mmTag">18 plants · 3 difficulties</span><h3 data-i18n="mmTitle">Plant Memory Flip</h3><p data-i18n="mmDesc">Flip two of a kind from 18 office plants. Three difficulties, picture-word mode, and a daily deck.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        </a>
-<a class="game-card" href="./plant-nonogram/" aria-label="See the game" data-i18n-aria="gameMore">
-          <div class="g-tile"><img src="./plant-nonogram/shots/en.png" data-loc-base="/plant-nonogram/shots" width="390" height="844" alt="Nonogram · Plant Logic Puzzles gameplay screenshot" data-i18n-alt="ngAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="ngTag">300 puzzles · 5×5 to 15×15</span><h3 data-i18n="ngTitle">Nonogram · Plant Logic Puzzles</h3><p data-i18n="ngDesc">300 logic-verified nonogram puzzles from 5×5 to 15×15 — reveal the pixel plant.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        </a>
-<a class="game-card" href="./plant-coloring/" aria-label="See the game" data-i18n-aria="gameMore">
-          <div class="g-tile"><img src="./plant-coloring/shots/en.png" data-loc-base="/plant-coloring/shots" width="390" height="844" alt="Plant Coloring gameplay screenshot" data-i18n-alt="cnAlt" loading="lazy"></div>
-          <div class="game-copy"><span class="g-tag" data-i18n="cnTag">24 paintings · 45-60 regions</span><h3 data-i18n="cnTitle">Plant Coloring</h3><p data-i18n="cnDesc">Color by number across 24 real office plants and collect their care cards.</p><span class="game-more" data-i18n="gameMore">See the game →</span></div>
-        </a>
-      </a>
+        <article class="game-card" aria-labelledby="classroom-snacks-title">
+          <div class="g-tile"><img src="./classroom.png" width="390" height="844" alt="Gameplay screenshot of the Classroom Snacks classroom" data-i18n-alt="detailImageAlt" decoding="async"></div>
+          <div class="game-copy">
+            <h2 id="classroom-snacks-title" data-i18n="gameTitle">Classroom Snacks</h2>
+            <p class="g-tag" data-i18n="gameTag">Solo · light strategy · playtest</p>
+            <p class="game-description" data-i18n="gameDescription">The bell rings. The teacher patrols. Pick your snack, wait for an opening, and put it away before they turn around.</p>
+            <div class="card-actions">
+              <a class="card-play" id="classroom-snacks-play" href="https://knowhy.itch.io/classroom-snacks" aria-labelledby="classroom-snacks-play classroom-snacks-title" data-i18n="gamePlay">Play ↗</a>
+              <a class="card-details" id="classroom-snacks-details" href="./classroom-snacks/" aria-labelledby="classroom-snacks-details classroom-snacks-title" data-i18n="gameDetails">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="game-card" aria-labelledby="find-hidden-object-title">
+          <div class="g-tile"><img src="./find-hidden-object/shots/en.png" data-loc-base="/find-hidden-object/shots" width="390" height="844" alt="Hidden Object gameplay screenshot" data-i18n-alt="hoAlt" decoding="async"></div>
+          <div class="game-copy">
+            <h2 id="find-hidden-object-title" data-i18n="hoTitle">Hidden Object</h2>
+            <p class="g-tag" data-i18n="hoTag">Zoom &amp; seek · 2 scenes</p>
+            <p class="game-description" data-i18n="hoDesc">Zoom into cozy hand-painted scenes and cross off every item on the list before the clock runs out.</p>
+            <div class="card-actions">
+              <a class="card-play" id="find-hidden-object-play" href="https://knowhy.itch.io/find-hidden-object" aria-labelledby="find-hidden-object-play find-hidden-object-title" data-i18n="gamePlay">Play ↗</a>
+              <a class="card-details" id="find-hidden-object-details" href="./find-hidden-object/" aria-labelledby="find-hidden-object-details find-hidden-object-title" data-i18n="gameDetails">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="game-card" aria-labelledby="plant-jigsaw-title">
+          <div class="g-tile"><img src="./plant-jigsaw/shots/en.png" data-loc-base="/plant-jigsaw/shots" width="390" height="844" alt="Jigsaw gameplay screenshot" data-i18n-alt="jgAlt" decoding="async"></div>
+          <div class="game-copy">
+            <h2 id="plant-jigsaw-title" data-i18n="jgTitle">Jigsaw</h2>
+            <p class="g-tag" data-i18n="jgTag">8 paintings · up to 100 pieces</p>
+            <p class="game-description" data-i18n="jgDesc">Eight hand-painted pictures, up to 100 pieces, snap-tolerance dragging, and a shared daily puzzle.</p>
+            <div class="card-actions">
+              <a class="card-play" id="plant-jigsaw-play" href="https://knowhy.itch.io/plant-jigsaw" aria-labelledby="plant-jigsaw-play plant-jigsaw-title" data-i18n="gamePlay">Play ↗</a>
+              <a class="card-details" id="plant-jigsaw-details" href="./plant-jigsaw/" aria-labelledby="plant-jigsaw-details plant-jigsaw-title" data-i18n="gameDetails">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="game-card" aria-labelledby="plant-memory-flip-title">
+          <div class="g-tile"><img src="./plant-memory-flip/shots/en.png" data-loc-base="/plant-memory-flip/shots" width="390" height="844" alt="Plant Memory Flip gameplay screenshot" data-i18n-alt="mmAlt" decoding="async"></div>
+          <div class="game-copy">
+            <h2 id="plant-memory-flip-title" data-i18n="mmTitle">Plant Memory Flip</h2>
+            <p class="g-tag" data-i18n="mmTag">18 plants · 3 difficulties</p>
+            <p class="game-description" data-i18n="mmDesc">Flip two of a kind from 18 office plants. Three difficulties, picture-word mode, and a daily deck.</p>
+            <div class="card-actions">
+              <a class="card-play" id="plant-memory-flip-play" href="https://knowhy.itch.io/plant-memory-flip" aria-labelledby="plant-memory-flip-play plant-memory-flip-title" data-i18n="gamePlay">Play ↗</a>
+              <a class="card-details" id="plant-memory-flip-details" href="./plant-memory-flip/" aria-labelledby="plant-memory-flip-details plant-memory-flip-title" data-i18n="gameDetails">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="game-card" aria-labelledby="plant-nonogram-title">
+          <div class="g-tile"><img src="./plant-nonogram/shots/en.png" data-loc-base="/plant-nonogram/shots" width="390" height="844" alt="Nonogram · Plant Logic Puzzles gameplay screenshot" data-i18n-alt="ngAlt" decoding="async"></div>
+          <div class="game-copy">
+            <h2 id="plant-nonogram-title" data-i18n="ngTitle">Nonogram · Plant Logic Puzzles</h2>
+            <p class="g-tag" data-i18n="ngTag">300 puzzles · 5×5 to 15×15</p>
+            <p class="game-description" data-i18n="ngDesc">300 logic-verified nonogram puzzles from 5×5 to 15×15 — reveal the pixel plant.</p>
+            <div class="card-actions">
+              <a class="card-play" id="plant-nonogram-play" href="https://knowhy.itch.io/plant-nonogram" aria-labelledby="plant-nonogram-play plant-nonogram-title" data-i18n="gamePlay">Play ↗</a>
+              <a class="card-details" id="plant-nonogram-details" href="./plant-nonogram/" aria-labelledby="plant-nonogram-details plant-nonogram-title" data-i18n="gameDetails">Details</a>
+            </div>
+          </div>
+        </article>
+        <article class="game-card" aria-labelledby="plant-coloring-title">
+          <div class="g-tile"><img src="./plant-coloring/shots/en.png" data-loc-base="/plant-coloring/shots" width="390" height="844" alt="Plant Coloring gameplay screenshot" data-i18n-alt="cnAlt" decoding="async"></div>
+          <div class="game-copy">
+            <h2 id="plant-coloring-title" data-i18n="cnTitle">Plant Coloring</h2>
+            <p class="g-tag" data-i18n="cnTag">24 paintings · 45-60 regions</p>
+            <p class="game-description" data-i18n="cnDesc">Color by number across 24 real office plants and collect their care cards.</p>
+            <div class="card-actions">
+              <a class="card-play" id="plant-coloring-play" href="https://knowhy.itch.io/plant-coloring" aria-labelledby="plant-coloring-play plant-coloring-title" data-i18n="gamePlay">Play ↗</a>
+              <a class="card-details" id="plant-coloring-details" href="./plant-coloring/" aria-labelledby="plant-coloring-details plant-coloring-title" data-i18n="gameDetails">Details</a>
+            </div>
+          </div>
+        </article>
       </div>
-      <p class="catalog-note" data-i18n="catalogNote">More KNOWHY games will join the collection. Each will have its own story and play links.</p>
     </section>
-    <section id="studio" class="studio">
-      <div class="studio-inner"><p class="kicker" data-i18n="aboutKicker">ABOUT THE SITE</p><div class="studio-row"><div class="studio-heading"><h2 data-i18n="aboutTitle">A home for our games.</h2><p class="studio-count" data-i18n="aboutCount">6 games in the catalog so far — every one playable in the browser.</p></div><p class="studio-text" data-i18n="aboutBody">Explore each game here, then follow its platform link to play. This site is a catalog, not a playable game host.</p></div></div>
+    <section id="studio" class="studio" aria-labelledby="studio-title">
+      <div class="studio-inner">
+        <h2 id="studio-title" data-i18n="navAbout">About</h2>
+        <p class="studio-text" data-i18n="aboutCount">6 games in the catalog so far — every one playable in the browser.</p>
+        <p class="studio-text" data-i18n="aboutBody">Explore each game here, then follow its platform link to play. This site is a catalog, not a playable game host.</p>
+      </div>
     </section>
   </main>
-  <footer class="footer"><div class="foot-bottom"><strong data-i18n="footerFamily">KNOWHY family sites</strong><span><a href="https://lab.knowhy.net/">Knowhy Lab</a> · <a href="https://knowhy.net/">KNOWHY</a></span></div><div class="foot-bottom"><strong>KNOWHY GAMES</strong><span>© 2026 KNOWHY GAMES</span><span><a href="#games" data-i18n="navAll">All games</a> · <a href="https://knowhy.net/" data-i18n="footerBack">Back to KNOWHY</a></span></div></footer>
+  <footer class="footer">
+    <div class="foot-bottom">
+      <span>© 2026 KNOWHY GAMES</span>
+      <nav class="foot-links" aria-label="KNOWHY GAMES">
+        <a href="./#games" data-i18n="navAll">All games</a>
+        <a href="./#studio" data-i18n="navAbout">About</a>
+        <a href="./privacy/" data-i18n="navPrivacy">Privacy</a>
+      </nav>
+    </div>
+    <div class="foot-bottom foot-family">
+      <strong data-i18n="footerFamily">KNOWHY family sites</strong>
+      <div class="foot-links">
+        <a href="https://lab.knowhy.net/">Knowhy Lab</a>
+        <a href="https://knowhy.net/" data-i18n="footerBack">Back to KNOWHY</a>
+      </div>
+    </div>
+  </footer>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
