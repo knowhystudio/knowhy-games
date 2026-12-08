@@ -16,6 +16,7 @@ const allPages = [
   'plant-coloring/index.html',
 ].map((relative) => join(siteRoot, relative));
 const privacyPage = join(siteRoot, 'privacy/index.html');
+const aboutPage = join(siteRoot, 'about/index.html');
 const decodeHtml = (value) => value.replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 
 test('the site has the same complete locale catalogs as the game', () => {
@@ -44,7 +45,7 @@ test('catalog copy translates without losing the English fallback', () => {
 });
 
 test('every public page binds its visible copy to known translation keys', () => {
-  for (const path of [...allPages, privacyPage]) {
+  for (const path of [...allPages, privacyPage, aboutPage]) {
     const keys = [...readFileSync(path, 'utf8').matchAll(/data-i18n(?:-aria|-alt)?="([^"]+)"/g)].map((match) => match[1]);
     assert.ok(keys.length >= 15, `${path}: only ${keys.length} localized bindings`);
     for (const key of keys) assert.ok(translations.en[key], `${path}: unknown page key: ${key}`);
@@ -56,7 +57,7 @@ test('every public page binds its visible copy to known translation keys', () =>
 });
 
 test('the language control and footer wording are unified site-wide', () => {
-  for (const path of [...allPages, privacyPage]) {
+  for (const path of [...allPages, privacyPage, aboutPage]) {
     const html = readFileSync(path, 'utf8');
     assert.match(html, /<span class="language-label" data-i18n="navLanguage">/, `${path}: language label binding`);
     assert.doesNotMatch(html, /data-i18n="footerAll"/, `${path}: footer must use navAll, not the retired footerAll`);
@@ -85,7 +86,7 @@ test('platform status rows are fully localized on every game page', () => {
 });
 
 test('static page copy starts in English before localization runs', () => {
-  for (const path of [allPages[0], allPages[1], privacyPage]) {
+  for (const path of [allPages[0], allPages[1], privacyPage, aboutPage]) {
     const html = readFileSync(path, 'utf8');
     for (const match of html.matchAll(/<([a-z][\w-]*)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>([^<]*)<\/\1>/gi)) {
       assert.equal(decodeHtml(match[3]), translations.en[match[2]], `${path}:${match[2]}`);

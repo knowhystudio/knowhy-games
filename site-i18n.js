@@ -2,9 +2,14 @@ import { SUPPORTED_LOCALES, resolveLocale, translate } from './locale.js';
 
 const storageKey = 'knowhy.games.language';
 const listeners = new Set();
+const url = new URL(window.location.href);
+const requestedLocale = url.searchParams.get('lang');
+let explicitLocale = SUPPORTED_LOCALES.includes(requestedLocale);
+const canonical = document.querySelector('link[rel="canonical"]');
+const defaultCanonical = canonical.href;
 let saved = null;
 try { saved = localStorage.getItem(storageKey); } catch { /* Private storage may be unavailable. */ }
-let locale = resolveLocale(saved);
+let locale = resolveLocale(explicitLocale ? requestedLocale : saved);
 
 export function getLocale() { return locale; }
 export function t(key, params) { return translate(locale, key, params); }
@@ -15,6 +20,18 @@ export function onLocaleChange(listener) {
 
 function applyLocale() {
   document.documentElement.lang = locale;
+  if (explicitLocale) {
+    const alternate = new URL(defaultCanonical);
+    alternate.searchParams.set('lang', locale);
+    canonical.href = alternate.href;
+    document.querySelector('meta[property="og:url"]').content = alternate.href;
+    document.querySelectorAll('a[href]').forEach((link) => {
+      const target = new URL(link.href);
+      if (target.origin !== url.origin) return;
+      target.searchParams.set('lang', locale);
+      link.href = target.href;
+    });
+  }
   const titleKey = document.body.dataset.titleKey || (document.body.dataset.page === 'detail' ? 'detailTitleMeta' : 'homeTitleMeta');
   const descKey = document.body.dataset.descKey || (document.body.dataset.page === 'detail' ? 'detailDescriptionMeta' : 'homeDescriptionMeta');
   const title = t(titleKey);
@@ -43,6 +60,10 @@ export function setLocale(nextLocale) {
   if (!SUPPORTED_LOCALES.includes(nextLocale) || nextLocale === locale) return;
   locale = nextLocale;
   try { localStorage.setItem(storageKey, locale); } catch { /* Keep this page usable without storage. */ }
+  explicitLocale = true;
+  const currentUrl = new URL(window.location.href);
+  currentUrl.searchParams.set('lang', locale);
+  history.replaceState(history.state, '', currentUrl);
   applyLocale();
   listeners.forEach((listener) => listener(locale));
 }

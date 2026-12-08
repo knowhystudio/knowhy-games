@@ -1,17 +1,34 @@
-import { t, onLocaleChange } from './site-i18n.js';
+import './site-i18n.js';
 
-const button = document.getElementById('daynight');
+const root = document.documentElement;
+const themeToggle = document.getElementById('daynight');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
 function renderTheme() {
-  if (!button) return;
-  const key = document.body.classList.contains('night') ? 'themeNight' : 'themeDay';
-  button.textContent = document.body.classList.contains('night') ? '☾' : '☀';
-  button.setAttribute('aria-label', t(key));
-  button.title = t(key);
+  const dark = root.dataset.theme === 'dark';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  themeColor.content = dark ? '#101715' : '#F6F3EB';
 }
-button?.addEventListener('click', () => {
-  const night = document.body.classList.toggle('night');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', night ? '#161e2e' : '#f4efe3');
+
+themeToggle.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = theme;
+  try { localStorage.setItem('knowhy.games.theme', theme); } catch { /* Keep the current appearance. */ }
   renderTheme();
 });
-onLocaleChange(renderTheme);
 renderTheme();
+
+const filters = document.querySelector('[data-genre-filters]');
+if (filters) {
+  const buttons = [...filters.querySelectorAll('button[data-genre]')];
+  const cards = [...document.querySelectorAll('[data-genres]')];
+  filters.addEventListener('click', (event) => {
+    const selected = event.target.closest('button[data-genre]');
+    if (!selected) return;
+    const { genre } = selected.dataset;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button === selected));
+    for (const card of cards) card.hidden = genre !== 'all' && !card.dataset.genres.split(' ').includes(genre);
+  });
+  filters.hidden = false;
+}
+root.dataset.controlsReady = 'true';

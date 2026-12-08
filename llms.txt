@@ -9,7 +9,7 @@
 - Plant Memory Flip（植物记忆翻牌）：配对 18 种办公植物: https://game.knowhy.net/plant-memory-flip/
 - Nonogram（植物数织）：根据行列线索还原像素植物: https://game.knowhy.net/plant-nonogram/
 - Plant Coloring（植物涂色）：按数字为办公植物上色: https://game.knowhy.net/plant-coloring/
-- 关于本站: https://game.knowhy.net/#studio
+- 关于本站: https://game.knowhy.net/about/
 - 隐私: https://game.knowhy.net/privacy/
 - 网站地图: https://game.knowhy.net/sitemap.xml
 
