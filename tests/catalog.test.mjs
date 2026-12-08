@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
+import { SUPPORTED_LOCALES } from '../locale.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -13,7 +14,7 @@ const games = [
   'plant-nonogram',
   'plant-coloring',
 ];
-const paths = ['', ...games.map((game) => game + '/'), 'privacy/'];
+const paths = ['', ...games.map((game) => game + '/'), 'privacy/', 'about/'];
 
 test('canonical pages have matching social metadata and sitemap entries', () => {
   const sitemap = read('sitemap.xml');
@@ -25,6 +26,11 @@ test('canonical pages have matching social metadata and sitemap entries', () => 
     const html = read(path + 'index.html');
     const canonical = origin + '/' + path;
     assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1], canonical);
+    const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+    assert.deepEqual(
+      alternates.map(([, language, href]) => [language, href]),
+      [...SUPPORTED_LOCALES.map((locale) => [locale, canonical + '?lang=' + locale]), ['x-default', canonical]],
+    );
     for (const [property, name] of [['title', 'title'], ['description', 'description'], ['image', 'image'], ['image:alt', 'image:alt']]) {
       const og = html.match(new RegExp(`<meta property="og:${property}" content="([^"]+)"`))?.[1];
       assert.ok(og, `${canonical}: og:${property}`);
@@ -58,16 +64,31 @@ test('the catalog lists six games with direct play and matching local details', 
   }
 });
 
+test('genre controls progressively enhance the full static game shelf', () => {
+  const home = read('index.html');
+  assert.match(home, /data-genre-filters hidden/);
+  const filters = [...home.matchAll(/data-genre="([^"]+)" aria-pressed="([^"]+)"/g)]
+    .map(([, genre, pressed]) => [genre, pressed]);
+  assert.deepEqual(filters, [['all', 'true'], ['logic', 'false'], ['cozy', 'false'], ['quick', 'false']]);
+  const categories = new Set(filters.slice(1).map(([genre]) => genre));
+  const cards = [...home.matchAll(/<article class="game-card" data-genres="([^"]+)"[^>]*>/g)];
+  assert.equal(cards.length, games.length);
+  for (const [tag, genres] of cards) {
+    assert.doesNotMatch(tag, /\shidden\b/);
+    for (const genre of genres.split(' ')) assert.ok(categories.has(genre), genre);
+  }
+});
+
 test('footer trust links resolve and the public network is restricted to core sites', () => {
   for (const path of paths) {
     const html = read(path + 'index.html');
-    assert.doesNotMatch(html, /news\.knowhy\.net|scope\.knowhy\.net|pixjuice\.knowhy\.net|noaitell\.com/);
+    assert.doesNotMatch(html, /news\.knowhy\.net|scope\.knowhy\.net|pixjuice\.knowhy\.net|noaitell\.com|uidesignmd\.com|pixelartvfx\.com/);
     const footer = html.match(/<footer[\s\S]+?<\/footer>/)[0];
-    assert.match(footer, /href="(?:\.\/|\.\.\/)#studio" data-i18n="navAbout"/);
+    assert.match(footer, /href="(?:\.\/about\/"|\.\.\/about\/"|\.\/" aria-current="page") data-i18n="navAbout"/);
     assert.match(footer, /href="(?:\.\/privacy\/|\.\.\/privacy\/|\.\/" aria-current="page")/);
     const network = [...footer.matchAll(/href="(https:[^"]+)"/g)].map((match) => new URL(match[1]).hostname);
     assert.deepEqual(network, ['lab.knowhy.net', 'knowhy.net']);
   }
   assert.match(read('index.html'), /id="studio"/);
-  assert.doesNotMatch(read('llms.txt'), /news\.knowhy\.net|scope\.knowhy\.net|pixjuice\.knowhy\.net|noaitell\.com/);
+  assert.doesNotMatch(read('llms.txt'), /news\.knowhy\.net|scope\.knowhy\.net|pixjuice\.knowhy\.net|noaitell\.com|uidesignmd\.com|pixelartvfx\.com/);
 });
