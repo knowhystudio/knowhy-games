@@ -2153,3 +2153,27 @@ for (const locale of SUPPORTED_LOCALES) {
     aboutTitleMeta: `${dictionary.navAbout} · KNOWHY GAMES`,
   });
 }
+
+const arcadeCopy = [
+  ["en","PLAY HERE · ARCADE","Six waves. Permanent upgrades. One Top 10.","Play Signal Drift","AI tools and tutorials","Play Signal Drift here, or explore the other games on their linked platforms."],
+  ["zh-CN","站内街机","六波挑战、永久强化、前十排行。","开玩 Signal Drift","AI 工具与教程","在本站玩 Signal Drift，或前往各作品的游戏平台。"],
+  ["ja","サイト内アーケード","6ウェーブ、恒久強化、トップ10。","Signal Drift をプレイ","AI ツールとチュートリアル","Signal Drift はこのサイトで、ほかのゲームは各配信先で遊べます。"],
+  ["ko","사이트 내 아케이드","6개 웨이브, 영구 강화, 상위 10위.","Signal Drift 플레이","AI 도구 및 튜토리얼","Signal Drift는 여기서, 다른 게임은 각 플랫폼에서 플레이하세요."],
+  ["es","ARCADE EN ESTA WEB","Seis oleadas, mejoras permanentes y un top 10.","Jugar a Signal Drift","Herramientas y tutoriales de IA","Juega a Signal Drift aquí y al resto en sus plataformas."],
+  ["pt-BR","ARCADE NESTE SITE","Seis ondas, melhorias permanentes e um top 10.","Jogar Signal Drift","Ferramentas e tutoriais de IA","Jogue Signal Drift aqui e encontre os outros jogos em suas plataformas."],
+  ["fr","ARCADE SUR CE SITE","Six vagues, améliorations permanentes et un top 10.","Jouer à Signal Drift","Outils et tutoriels IA","Jouez à Signal Drift ici et retrouvez les autres jeux sur leurs plateformes."],
+  ["de","ARCADE AUF DIESER WEBSITE","Sechs Wellen, dauerhafte Upgrades und eine Top 10.","Signal Drift spielen","KI-Werkzeuge und Anleitungen","Spiele Signal Drift hier und die anderen Spiele auf ihren jeweiligen Plattformen."],
+  ["ru","АРКАДА НА САЙТЕ","Шесть волн, постоянные улучшения и топ-10.","Играть в Signal Drift","Инструменты и уроки по ИИ","Играйте в Signal Drift здесь, а в остальные игры — на их платформах."],
+  ["th","อาร์เคดบนเว็บไซต์","หกระลอก อัปเกรดถาวร และอันดับ 10 อันดับแรก","เล่น Signal Drift","เครื่องมือและบทเรียน AI","เล่น Signal Drift ที่นี่ หรือเปิดเกมอื่นบนแพลตฟอร์มของแต่ละเกม"],
+  ["vi","ARCADE NGAY TRÊN TRANG","Sáu đợt, nâng cấp vĩnh viễn và bảng top 10.","Chơi Signal Drift","Công cụ và hướng dẫn AI","Chơi Signal Drift tại đây và các trò khác trên nền tảng tương ứng."],
+  ["id","ARCADE DI SITUS INI","Enam gelombang, peningkatan permanen, dan 10 besar.","Mainkan Signal Drift","Alat dan panduan AI","Mainkan Signal Drift di sini dan game lainnya di platform masing-masing."],
+  ["tr","SİTEDE ARCADE","Altı dalga, kalıcı yükseltmeler ve ilk 10.","Signal Drift oyna","Yapay zekâ araçları ve eğitimler","Signal Drift’i burada, diğer oyunları kendi platformlarında oyna."],
+  ["pl","GRA ARCADE NA STRONIE","Sześć fal, stałe ulepszenia i najlepsza dziesiątka.","Zagraj w Signal Drift","Narzędzia i poradniki AI","Zagraj tutaj w Signal Drift, a pozostałe gry znajdziesz na ich platformach."],
+];
+for (const [locale, arcadeLabel, arcadeLead, arcadePlay, footerLab, aboutBody] of arcadeCopy) {
+  const privacyArcade = locale === 'zh-CN'
+    ? 'Signal Drift 会在当前浏览器保存强化和本地成绩。提交全球前十后，你的昵称、得分、波次和提交时间将公开。服务会用短期保存的 IP 派生标识限制提交频率。'
+    : 'Signal Drift stores upgrades and local scores in this browser. Submitting to Global Top 10 publishes your nickname, score, wave and submission time. The service uses a short-lived IP-derived key to limit submissions.';
+  Object.assign(translations[locale], { arcadeLabel, arcadeLead, arcadePlay, footerLab, aboutBody, privacyArcade });
+}
+translations['zh-CN'].footerBack = '返回 KNOWHY 主站';

@@ -49,6 +49,10 @@
 .detail-screen span { color: var(--body); font-size: 0.8rem; font-weight: 600; }
 .detail-section { border-top: 1px solid var(--line); }
 .detail-section h2 { margin: 0 0 18px; }
+.detail-accordion { padding-block: 0; }
+.detail-accordion summary { min-height: 44px; padding: 13px 0; cursor: pointer; font-weight: 800; }
+.detail-accordion summary span { margin-inline-start: 4px; }
+.accordion-body { padding-block: 6px 20px; }
 .release-status, .rule-grid, .mode-grid { display: grid; gap: 10px; }
 .release-status { max-width: 880px; margin: 0; padding: 0; list-style: none; }
 .release-status li, .rule-grid article, .mode-grid article {
