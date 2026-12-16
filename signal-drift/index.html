@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1b24">
+  <title>Signal Drift · KNOWHY Games</title>
+  <meta name="description" content="Pilot a signal skimmer through six drone waves. Earn credits, upgrade your ship and climb the Top 10.">
+  <link rel="canonical" href="https://game.knowhy.net/signal-drift/">
+  <meta property="og:url" content="https://game.knowhy.net/signal-drift/">
+  <meta property="og:title" content="Signal Drift · KNOWHY Games">
+  <meta property="og:description" content="Pilot a signal skimmer through six drone waves. Earn credits, upgrade your ship and climb the Top 10.">
+  <meta property="og:image" content="https://game.knowhy.net/assets/covers/signal-drift.svg">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="stylesheet" href="./stage.css">
+  <script type="module" src="./stage.js"></script>
+</head>
+<body>
+  <header class="stage-nav">
+    <a href="../" id="catalog-link">← <span data-copy="allGames">All games</span></a>
+    <a href="../" class="stage-brand">KNOWHY GAMES</a>
+  </header>
+  <main class="stage">
+    <div class="stage-heading">
+      <h1>Signal Drift</h1>
+      <p data-copy="mission">Intercept rogue drones across six waves.</p>
+    </div>
+    <section class="console" aria-label="Signal Drift">
+      <div class="hud">
+        <div class="vitals">
+          <label><span data-copy="hull">Hull</span><progress id="hull" max="100" value="100">100</progress></label>
+          <label><span data-copy="shield">Shield</span><progress id="shield" max="36" value="36">36</progress></label>
+          <label><span data-copy="energy">Energy</span><progress id="energy" max="100" value="100">100</progress></label>
+        </div>
+        <div class="readouts">
+          <div><span data-copy="score">Score</span><output id="score" aria-live="off">000000</output></div>
+          <div><span data-copy="combo">Combo</span><output id="combo" aria-live="off">×1</output></div>
+          <div><span data-copy="wave">Wave</span><output id="wave" aria-live="off">01/06</output></div>
+        </div>
+        <div class="toggles">
+          <button type="button" id="mute" aria-pressed="false" data-copy="mute">Mute</button>
+          <button type="button" id="pause" disabled data-copy="pause">Pause</button>
+        </div>
+      </div>
+      <div class="viewport">
+        <canvas id="field" width="840" height="440" aria-label="Signal Drift flight area"></canvas>
+        <div class="launch" id="launch">
+          <div class="launch-card">
+            <p class="eyebrow" id="launch-label" data-copy="launchLabel">FLIGHT DECK</p>
+            <h2 id="launch-title" data-copy="ready">Ready to launch</h2>
+            <p id="run-summary" hidden></p>
+            <div class="launch-actions">
+              <button type="button" id="start" class="primary" data-copy="start">Start run</button>
+              <button type="button" id="publish" hidden data-copy="publish">Submit score</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="console-foot">
+        <p data-copy="hint">← → move · Space fire · Esc pause</p>
+        <div class="stage-actions">
+          <button type="button" id="open-upgrades"><span data-copy="upgrades">Permanent upgrades</span> <span id="wallet">0</span></button>
+          <button type="button" id="open-board" data-copy="board">Leaderboard</button>
+        </div>
+      </div>
+    </section>
+    <div class="field-guide">
+      <details>
+        <summary data-copy="controls">Controls</summary>
+        <p data-copy="controlsBody">Use A/D or the arrow keys to move. Hold Space to fire and release to recover energy. On touchscreens, press and drag in the flight area to move and fire. Pause to end a run early and bank your credits.</p>
+      </details>
+      <details>
+        <summary data-copy="faq">Credits and leaderboard</summary>
+        <p data-copy="faqBody">Any run with a score earns one credit per 100 points plus the wave you reached. Spend credits between runs. Progress and Local Best are saved in this browser. Global Top 10 publishes a nickname, score and wave only when you submit.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="stage-footer">
+    <a href="../privacy/" data-copy="privacy">Privacy</a>
+    <a href="https://lab.knowhy.net/" data-copy="lab">AI tools and tutorials</a>
+    <a href="https://knowhy.net/" data-copy="home">Return to KNOWHY</a>
+  </footer>
+
+  <dialog id="upgrade-panel" aria-labelledby="upgrade-title">
+    <div class="panel-top"><h2 id="upgrade-title" data-copy="upgrades">Permanent upgrades</h2><button type="button" data-close data-copy="close" autofocus>Close</button></div>
+    <p class="balance"><span data-copy="credits">Credits</span> <strong id="balance">0</strong></p>
+    <div id="upgrade-list"></div>
+    <p id="storage-status" class="notice" role="status"></p>
+    <div class="reset-actions">
+      <button type="button" id="reset" data-copy="reset">Reset upgrades</button>
+      <div id="reset-confirm" hidden>
+        <p data-copy="resetQuestion">Clear your credits and upgrade levels in this browser?</p>
+        <button type="button" id="cancel-reset" data-copy="cancel">Cancel</button>
+        <button type="button" id="confirm-reset" class="danger" data-copy="confirmReset">Clear progress</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="board-panel" aria-labelledby="board-title">
+    <div class="panel-top"><h2 id="board-title" data-copy="board">Leaderboard</h2><button type="button" data-close data-copy="close" autofocus>Close</button></div>
+    <p id="board-mode" class="eyebrow" role="status" data-copy="local">Local Best</p>
+    <table>
+      <thead><tr><th scope="col">#</th><th scope="col" data-copy="pilot">Pilot</th><th scope="col" data-copy="score">Score</th><th scope="col" data-copy="wave">Wave</th></tr></thead>
+      <tbody id="board-rows"></tbody>
+    </table>
+    <p id="board-empty" data-copy="empty">No scores yet.</p>
+    <form id="score-form" hidden>
+      <label for="nickname" data-copy="nickname">Nickname (2–16 characters)</label>
+      <div class="entry"><input id="nickname" type="text" maxlength="32" autocomplete="nickname" required><button type="submit" class="primary" id="send-score" data-copy="submit">Submit</button></div>
+    </form>
+    <p id="board-status" class="notice" role="status"></p>
+  </dialog>
+
+  <dialog id="pause-panel" aria-labelledby="pause-title">
+    <div class="panel-top"><h2 id="pause-title" data-copy="paused">Run paused</h2><button type="button" data-close data-copy="resume" autofocus>Resume</button></div>
+    <button type="button" id="end-run" data-copy="bank">End run and bank credits</button>
+  </dialog>
+</body>
+</html>

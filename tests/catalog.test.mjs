@@ -19,7 +19,7 @@ const paths = ['', ...games.map((game) => game + '/'), 'privacy/', 'about/'];
 test('canonical pages have matching social metadata and sitemap entries', () => {
   const sitemap = read('sitemap.xml');
   const entries = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<\/url>/g)].map((match) => match[1]);
-  assert.deepEqual(entries, paths.map((path) => origin + '/' + path));
+  assert.deepEqual(entries, [...paths, 'signal-drift/'].map((path) => origin + '/' + path));
   assert.match(read('robots.txt'), /^Sitemap: https:\/\/game\.knowhy\.net\/sitemap\.xml$/m);
 
   for (const path of paths) {
