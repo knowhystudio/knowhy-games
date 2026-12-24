@@ -72,7 +72,7 @@ export async function onRequest({ request, env }: { request: Request; env: Env }
   const db = env.LEADERBOARD_DB;
   try {
     if (request.method === 'GET') {
-      if (url.searchParams.get('game') !== GAME) return reply({ error: 'invalid_game' }, 400);
+      if ((url.searchParams.get('game') ?? GAME) !== GAME) return reply({ error: 'invalid_game' }, 400);
       if (!db) return reply({ mode: 'local', rows: [] });
       const { results } = await db.prepare(TOP_SQL).bind(GAME, TOP_LIMIT).all();
       return reply({ mode: 'global', rows: results });

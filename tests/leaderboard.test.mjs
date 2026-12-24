@@ -75,6 +75,8 @@ test('D1 SQL stores sanitized entries, returns rank outside Top 10, and handles 
   assert.deepEqual(body.rows.slice(0, 3).map(row => row.player_name), ['Earlier tie', 'Pilot 11', 'Pilot 10']);
   assert.equal(sqlite.prepare('SELECT player_name FROM leaderboard_scores WHERE score = 420').get().player_name, 'Pilot');
   assert.deepEqual(await (await get(env)).json(), { mode: 'global', rows: body.rows });
+  assert.deepEqual(await (await onRequest({ env, request: new Request(apiUrl) })).json(),
+    { mode: 'global', rows: body.rows });
   assert.match(sqlite.prepare('EXPLAIN QUERY PLAN SELECT * FROM leaderboard_scores WHERE game_slug = ? ORDER BY score DESC, created_at ASC, id ASC LIMIT 10')
     .all(game)[0].detail, /leaderboard_rank/);
 });

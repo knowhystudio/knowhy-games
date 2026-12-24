@@ -20,6 +20,6 @@ The browser tests use one worker and start a local Pages server with a temporary
 
 ## Signal Drift leaderboard
 
-`GET /api/leaderboard?game=signal-drift` reads the top 10. `POST /api/leaderboard` accepts JSON with `game_slug`, `player_name`, `score`, and `wave`. Scores are client-reported. The function validates their shape and rate-limits submissions to five per IP per minute with a transactional D1 write. A missing binding returns local mode, and the browser uses Local Best when the service is unavailable.
+`GET /api/leaderboard` reads the Signal Drift top 10. The explicit `?game=signal-drift` query also works. `POST /api/leaderboard` accepts JSON with `game_slug`, `player_name`, `score`, and `wave`. Scores are client-reported. The function validates their shape and rate-limits submissions to five per IP per minute with a transactional D1 write. A missing binding returns local mode, and the browser uses Local Best when the service is unavailable.
 
-The branch preview uses the isolated `knowhy-games-r4` Pages project and `knowhy-games-r4-preview` D1 database, configured only in `env.preview`. The D1 schema is in `migrations/0001_leaderboard.sql`. Production activation requires a separate binding and migration. `LEADERBOARD_RATE_SECRET` is an optional secret binding for HMAC-based rate-limit keys.
+The `knowhy-games-r4` Pages project binds `LEADERBOARD_DB` to `knowhy-games-leaderboard-prod` in production and to `knowhy-games-r4-preview` in `env.preview`. The D1 schema is in `migrations/0001_leaderboard.sql`. `LEADERBOARD_RATE_SECRET` is an optional secret binding for HMAC-based rate-limit keys.
