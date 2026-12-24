@@ -1,11 +1,19 @@
 {
   "name": "knowhy-games-site",
   "compatibility_date": "2026-09-27",
+  "main": "./worker.ts",
   "workers_dev": true,
   "routes": [
     { "pattern": "game.knowhy.net", "custom_domain": true }
   ],
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/leaderboard"]
+  },
+  "d1_databases": [{
+    "binding": "LEADERBOARD_DB",
+    "database_name": "knowhy-games-leaderboard-prod",
+    "database_id": "9b635ed6-70c4-4c2e-b4aa-0e74b5190cf9"
+  }]
 }

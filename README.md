@@ -16,10 +16,10 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The browser tests use one worker and start a local Pages server with a temporary D1 database. Set `ARCADE_SHOTS` to save screenshots. For a static preview, serve `dist/` after `npm run build`. The previous Workers static asset configuration is available in `wrangler.worker.jsonc`.
+The browser tests use one worker and start a local Pages server with a temporary D1 database. Set `ARCADE_SHOTS` to save screenshots. For a static preview, serve `dist/` after `npm run build`.
 
 ## Signal Drift leaderboard
 
 `GET /api/leaderboard` reads the Signal Drift top 10. The explicit `?game=signal-drift` query also works. `POST /api/leaderboard` accepts JSON with `game_slug`, `player_name`, `score`, and `wave`. Scores are client-reported. The function validates their shape and rate-limits submissions to five per IP per minute with a transactional D1 write. A missing binding returns local mode, and the browser uses Local Best when the service is unavailable.
 
-The `knowhy-games-r4` Pages project binds `LEADERBOARD_DB` to `knowhy-games-leaderboard-prod` in production and to `knowhy-games-r4-preview` in `env.preview`. The D1 schema is in `migrations/0001_leaderboard.sql`. `LEADERBOARD_RATE_SECRET` is an optional secret binding for HMAC-based rate-limit keys.
+Production uses the `knowhy-games-site` Worker on `game.knowhy.net`. Build with `npm run build` and deploy with `wrangler deploy --config wrangler.worker.jsonc`. That config binds `LEADERBOARD_DB` to `knowhy-games-leaderboard-prod`. The `knowhy-games-r4` Pages preview uses `knowhy-games-r4-preview` through `env.preview` in `wrangler.jsonc`. The D1 schema is in `migrations/0001_leaderboard.sql`. Production uses `LEADERBOARD_RATE_SECRET` for HMAC-based rate-limit keys.

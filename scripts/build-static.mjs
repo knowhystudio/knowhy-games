@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm } from 'node:fs/promises';
+import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,4 +15,5 @@ const files = (await readdir(root, { withFileTypes: true }))
   .filter(entry => entry.isFile() && (staticExtension.test(entry.name) || pagesFiles.has(entry.name)))
   .map(entry => entry.name);
 await Promise.all([...folders, ...files].map(path => cp(join(root, path), join(output, path), { recursive: true })));
+await writeFile(join(output, '.assetsignore'), '/_routes.json\n');
 console.log(`Built catalog assets in ${output}`);
