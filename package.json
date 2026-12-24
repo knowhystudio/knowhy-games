@@ -1,0 +1,15 @@
+{
+  "name": "knowhy-games",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-static.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs && node scripts/check-i18n.mjs",
+    "test:browser": "playwright test --workers=1",
+    "check:functions": "wrangler pages functions build --outfile .wrangler/functions.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "wrangler": "4.172.1"
+  }
+}

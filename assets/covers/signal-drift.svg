@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320">
+<defs>
+  <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#081820"/><stop offset="1" stop-color="#0a4148"/></linearGradient>
+  <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M1 2h1m4 3h1" stroke="#b9fff1" opacity=".18" stroke-width="1"/></pattern>
+</defs>
+<path d="M0 0h720v320H0z" fill="url(#paper)"/>
+<circle cx="360" cy="153" r="130" fill="none" stroke="#b9fff1" opacity=".45" stroke-width="2"/>
+<circle cx="360" cy="153" r="142" fill="none" stroke="#b9fff1" opacity=".2" stroke-width="2" stroke-dasharray="3 6"/>
+<path d="M0 57 128 0h86L0 109Zm720 157-156 106h-85l241-154Z" fill="#b9fff1" opacity=".14"/>
+
+<path d="M-40 291 318 131h85l357 160M-40 248l373-117m426 117L389 131M29 320l318-189m325 189L374 131M251 320l102-189m113 189L368 131M0 277h720M51 242h618m-552-30h486m-410-32h334m-287-23h240" fill="none" stroke="#6ee4d5" stroke-opacity=".31" stroke-width="2"/>
+<circle cx="360" cy="156" r="114" fill="#153e43" stroke="#6cf2d1" stroke-opacity=".45" stroke-width="2"/>
+<circle cx="360" cy="156" r="92" fill="none" stroke="#6cf2d1" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 7"/>
+<path d="M360 46 458 230l-80-29-18 36-18-36-80 29Z" fill="#10272e" stroke="#b6fff0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M360 54v182l-18-35-79 29Z" fill="#3bd7b6" fill-opacity=".82"/>
+<path d="m360 76 35 94-35-15-34 15Zm-9 154 9 60 10-60" fill="#f5f0be"/>
+<path d="m172 109 24-25 24 25-24 29Zm309-20 26-26 25 26-25 28Zm57 90 17-16 17 16-17 19Z" fill="#e4735a" stroke="#ffc8a4" stroke-width="2"/>
+<path d="M141 128h39m350-11h51m-65 93h54M125 187h42m382-57h24" stroke="#fca488" stroke-opacity=".63" stroke-width="3"/>
+<path d="M80 148V52h93m467 96V52h-93M80 223v53h93m467-53v53h-93" fill="none" stroke="#a3f5e7" stroke-opacity=".55" stroke-width="3"/>
+<path d="M0 0h720v320H0z" fill="url(#grain)"/>
+<path d="M12 12h87m522 0h87v30m0 236v30h-87m-522 0H12v-30M12 42V12" fill="none" stroke="#b9fff1" opacity=".35" stroke-width="2"/>
+</svg>

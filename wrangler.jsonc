@@ -1,11 +1,16 @@
 {
-  "name": "knowhy-games-site",
+  "name": "knowhy-games-r4",
   "compatibility_date": "2026-09-27",
-  "workers_dev": true,
-  "routes": [
-    { "pattern": "game.knowhy.net", "custom_domain": true }
-  ],
-  "assets": {
-    "directory": "."
+  "pages_build_output_dir": "./dist",
+  "send_metrics": false,
+  "env": {
+    "preview": {
+      "d1_databases": [{
+        "binding": "LEADERBOARD_DB",
+        "database_name": "knowhy-games-r4-preview",
+        "database_id": "06236481-38a5-4b29-a52b-55f0892ec746",
+        "preview_database_id": "LEADERBOARD_DB"
+      }]
+    }
   }
 }
